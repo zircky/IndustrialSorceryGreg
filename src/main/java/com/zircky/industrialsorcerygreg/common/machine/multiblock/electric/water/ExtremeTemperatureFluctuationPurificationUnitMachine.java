@@ -5,7 +5,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 
 public class ExtremeTemperatureFluctuationPurificationUnitMachine extends WorkableElectricMultiblockMachine {
 
-    public ExtremeTemperatureFluctuationPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info);
-    }
+  public ExtremeTemperatureFluctuationPurificationUnitMachine(BlockEntityCreationInfo info) {
+    super(info);
+  }
 }

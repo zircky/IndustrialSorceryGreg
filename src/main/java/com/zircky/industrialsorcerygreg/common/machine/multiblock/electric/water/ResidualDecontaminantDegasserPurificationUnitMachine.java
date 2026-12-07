@@ -5,7 +5,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 
 public class ResidualDecontaminantDegasserPurificationUnitMachine extends WorkableElectricMultiblockMachine {
 
-    public ResidualDecontaminantDegasserPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info);
-    }
+  public ResidualDecontaminantDegasserPurificationUnitMachine(BlockEntityCreationInfo info) {
+    super(info);
+  }
 }

@@ -1,8 +1,7 @@
 package com.zircky.industrialsorcerygreg.utils;
 
-import net.minecraft.resources.ResourceLocation;
-
 import earth.terrarium.adastra.AdAstra;
+import net.minecraft.resources.ResourceLocation;
 import vazkii.botania.api.BotaniaAPI;
 
 public final class RLUtils {

@@ -1,9 +1,9 @@
 {
   "values": [
-    "industrialsorcerygreg:universal_circuit_uev",
-    "industrialsorcerygreg:bioware_mainframe",
-    "industrialsorcerygreg:optical_computer",
-    "industrialsorcerygreg:exotic_assembly",
-    "industrialsorcerygreg:cosmic_processor"
+    "isgcore:universal_circuit_uev",
+    "isgcore:bioware_mainframe",
+    "isgcore:optical_computer",
+    "isgcore:exotic_assembly",
+    "isgcore:cosmic_processor"
   ]
 }

@@ -6,10 +6,10 @@ import net.minecraft.world.item.ItemStack;
 
 public interface ItemRendererProvider {
 
-    ICustomRenderer getRenderInfo(ItemStack itemStack);
+  ICustomRenderer getRenderInfo(ItemStack itemStack);
 
-    default ISGItemRenderer getRenderer(ItemStack itemStack) {
-        ICustomRenderer info = getRenderInfo(itemStack);
-        return info != null ? info.getRenderer() : null;
-    }
+  default ISGItemRenderer getRenderer(ItemStack itemStack) {
+    ICustomRenderer info = getRenderInfo(itemStack);
+    return info != null ? info.getRenderer() : null;
+  }
 }

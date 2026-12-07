@@ -25,41 +25,41 @@ import java.util.List;
 
 public class ISGSimpleCoverRenderer implements ICoverRenderer {
 
-    @OnlyIn(Dist.CLIENT)
-    protected TextureAtlasSprite sprite = null;
-    @OnlyIn(Dist.CLIENT)
-    protected TextureAtlasSprite emissiveSprite = null;
+  @OnlyIn(Dist.CLIENT)
+  protected TextureAtlasSprite sprite = null;
+  @OnlyIn(Dist.CLIENT)
+  protected TextureAtlasSprite emissiveSprite = null;
 
-    public ISGSimpleCoverRenderer(ResourceLocation texture) {
-        this(texture, null);
-    }
+  public ISGSimpleCoverRenderer(ResourceLocation texture) {
+    this(texture, null);
+  }
 
-    public ISGSimpleCoverRenderer(ResourceLocation texture, ResourceLocation emissiveTexture) {
-        ModelEventHelper.registerAtlasStitchedEventListener(false, InventoryMenu.BLOCK_ATLAS, event -> {
-            var atlas = event.getAtlas();
+  public ISGSimpleCoverRenderer(ResourceLocation texture, ResourceLocation emissiveTexture) {
+    ModelEventHelper.registerAtlasStitchedEventListener(false, InventoryMenu.BLOCK_ATLAS, event -> {
+      var atlas = event.getAtlas();
 
-            sprite = atlas.getSprite(texture);
-            if (emissiveTexture != null) {
-                emissiveSprite = atlas.getSprite(emissiveTexture);
-            } else {
-                ResourceLocation emissiveTex = texture.withSuffix("_emissive");
-                if (atlas.getTextureLocations().contains(emissiveTex)) {
-                    emissiveSprite = atlas.getSprite(emissiveTex);
-                }
-            }
-        });
-    }
-
-    @OnlyIn(Dist.CLIENT)
-    public void renderCover(List<BakedQuad> quads, Direction side, RandomSource rand,
-                            @NotNull CoverBehavior coverBehavior, BlockPos pos, BlockAndTintGetter level,
-                            @NotNull ModelData modelData, @Nullable RenderType renderType) {
-        if (side == null || side == coverBehavior.attachedSide) {
-            quads.add(StaticFaceBakery.bakeFace(StaticFaceBakery.COVER_OVERLAY, coverBehavior.attachedSide, sprite));
-            if (emissiveSprite != null) {
-                quads.add(StaticFaceBakery.bakeFace(StaticFaceBakery.COVER_OVERLAY, coverBehavior.attachedSide,
-                        emissiveSprite));
-            }
+      sprite = atlas.getSprite(texture);
+      if (emissiveTexture != null) {
+        emissiveSprite = atlas.getSprite(emissiveTexture);
+      } else {
+        ResourceLocation emissiveTex = texture.withSuffix("_emissive");
+        if (atlas.getTextureLocations().contains(emissiveTex)) {
+          emissiveSprite = atlas.getSprite(emissiveTex);
         }
+      }
+    });
+  }
+
+  @OnlyIn(Dist.CLIENT)
+  public void renderCover(List<BakedQuad> quads, Direction side, RandomSource rand,
+                          @NotNull CoverBehavior coverBehavior, BlockPos pos, BlockAndTintGetter level,
+                          @NotNull ModelData modelData, @Nullable RenderType renderType) {
+    if (side == null || side == coverBehavior.attachedSide) {
+      quads.add(StaticFaceBakery.bakeFace(StaticFaceBakery.COVER_OVERLAY, coverBehavior.attachedSide, sprite));
+      if (emissiveSprite != null) {
+        quads.add(StaticFaceBakery.bakeFace(StaticFaceBakery.COVER_OVERLAY, coverBehavior.attachedSide,
+            emissiveSprite));
+      }
     }
+  }
 }

@@ -1,7 +1,5 @@
 package com.zircky.industrialsorcerygreg.api.machine.part;
 
-import com.zircky.industrialsorcerygreg.api.data.wireless.WirelessEnergySavedData;
-
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
@@ -13,7 +11,8 @@ import com.gregtechceu.gtceu.common.machine.owner.FTBOwner;
 import com.gregtechceu.gtceu.common.machine.trait.EnvironmentalExplosionTrait;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.ISubscription;
-
+import com.zircky.industrialsorcerygreg.api.data.wireless.WirelessEnergySavedData;
+import lombok.Getter;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -24,223 +23,220 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.BlockHitResult;
 
-import lombok.Getter;
-
-import java.util.ArrayList;
-import java.util.UUID;
-
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
+import java.util.ArrayList;
+import java.util.UUID;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 public class WirelessEnergyHatchPartMachine extends TieredIOPartMachine {
 
-    protected static final long TICKS_BETWEEN_SAVE_DATA_OPERATIONS = 20L;
+  protected static final long TICKS_BETWEEN_SAVE_DATA_OPERATIONS = 20L;
 
-    @SaveField
-    public final NotifiableEnergyContainer energyContainer;
-    protected TickableSubscription wirelessSub;
-    @Nullable
-    protected ISubscription energyListener;
-    @Getter
-    protected int amperage;
+  @SaveField
+  public final NotifiableEnergyContainer energyContainer;
+  protected TickableSubscription wirelessSub;
+  @Nullable
+  protected ISubscription energyListener;
+  @Getter
+  protected int amperage;
 
-    public WirelessEnergyHatchPartMachine(BlockEntityCreationInfo info, int tier, IO io, int amperage) {
-        super(info, tier, io);
-        this.amperage = amperage;
-        this.energyContainer = attachTrait(createEnergyContainer());
-        attachTrait(new EnvironmentalExplosionTrait(tier, tier * 10, () -> energyContainer.getEnergyStored() > 0));
+  public WirelessEnergyHatchPartMachine(BlockEntityCreationInfo info, int tier, IO io, int amperage) {
+    super(info, tier, io);
+    this.amperage = amperage;
+    this.energyContainer = attachTrait(createEnergyContainer());
+    attachTrait(new EnvironmentalExplosionTrait(tier, tier * 10, () -> energyContainer.getEnergyStored() > 0));
+  }
+
+  protected NotifiableEnergyContainer createEnergyContainer() {
+    NotifiableEnergyContainer container;
+    if (io == IO.OUT) {
+      container = NotifiableEnergyContainer.emitterContainer(getEnergyCapacity(tier, amperage),
+          GTValues.VEX[tier], amperage);
+      container.setSideOutputCondition(s -> s == getFrontFacing() && isWorkingEnabled());
+      container.setCapabilityValidator(s -> s == null || s == getFrontFacing());
+    } else {
+      container = NotifiableEnergyContainer.receiverContainer(getEnergyCapacity(tier, amperage),
+          GTValues.VEX[tier], amperage);
+      container.setSideInputCondition(s -> s == getFrontFacing() && isWorkingEnabled());
+      container.setCapabilityValidator(s -> s == null || s == getFrontFacing());
+    }
+    return container;
+  }
+
+  public static long getEnergyCapacity(final int tier, final int amperage) {
+    final long voltage = GTValues.VEX[tier];
+    final long ticks = (long) (TICKS_BETWEEN_SAVE_DATA_OPERATIONS * 1.1D);
+
+    return voltage * amperage * ticks;
+  }
+
+  public boolean shouldOpenUI(Player player, InteractionHand hand, BlockHitResult hit) {
+    return false;
+  }
+
+  @Override
+  public void onLoad() {
+    super.onLoad();
+    if (getLevel() instanceof ServerLevel serverLevel) {
+      serverLevel.getServer().tell(new TickTask(0, this::updateWirelessSubscription));
+    }
+    energyListener = energyContainer.addChangedListener(this::updateWirelessSubscription);
+  }
+
+  @Override
+  public void onUnload() {
+    super.onUnload();
+
+    if (energyListener != null) {
+      energyListener.unsubscribe();
+      energyListener = null;
     }
 
-    protected NotifiableEnergyContainer createEnergyContainer() {
-        NotifiableEnergyContainer container;
-        if (io == IO.OUT) {
-            container = NotifiableEnergyContainer.emitterContainer(getEnergyCapacity(tier, amperage),
-                    GTValues.VEX[tier], amperage);
-            container.setSideOutputCondition(s -> s == getFrontFacing() && isWorkingEnabled());
-            container.setCapabilityValidator(s -> s == null || s == getFrontFacing());
-        } else {
-            container = NotifiableEnergyContainer.receiverContainer(getEnergyCapacity(tier, amperage),
-                    GTValues.VEX[tier], amperage);
-            container.setSideInputCondition(s -> s == getFrontFacing() && isWorkingEnabled());
-            container.setCapabilityValidator(s -> s == null || s == getFrontFacing());
-        }
-        return container;
+    if (wirelessSub != null) {
+      wirelessSub.unsubscribe();
+      wirelessSub = null;
     }
 
-    public static long getEnergyCapacity(final int tier, final int amperage) {
-        final long voltage = GTValues.VEX[tier];
-        final long ticks = (long) (TICKS_BETWEEN_SAVE_DATA_OPERATIONS * 1.1D);
+    clearWirelessStats();
+  }
 
-        return voltage * amperage * ticks;
+  private void clearWirelessStats() {
+    if (!(getLevel() instanceof ServerLevel serverLevel)) {
+      return;
     }
 
-    public boolean shouldOpenUI(Player player, InteractionHand hand, BlockHitResult hit) {
-        return false;
+    final WirelessEnergySavedData data = WirelessEnergySavedData.getOrCreate(serverLevel);
+    final UUID owner = getTeamUUID();
+    final BlockPos pos = getBlockPos();
+
+    data.removeEnergyInput(owner, pos);
+    data.removeEnergyOutput(owner, pos);
+    data.removeEnergyBuffered(owner, pos);
+    data.removePassiveDrain(owner, pos);
+  }
+
+  protected void updateWirelessSubscription() {
+    if (isWorkingEnabled()) wirelessSub = subscribeServerTick(wirelessSub, this::wirelessHandler);
+    else if (wirelessSub != null) {
+      wirelessSub.unsubscribe();
+      wirelessSub = null;
+    }
+  }
+
+  protected UUID getTeamUUID() {
+    final UUID ownerUuid = getOwnerUUID();
+
+    if (ownerUuid == null) {
+      return Util.NIL_UUID;
     }
 
-    @Override
-    public void onLoad() {
-        super.onLoad();
-        if (getLevel() instanceof ServerLevel serverLevel) {
-            serverLevel.getServer().tell(new TickTask(0, this::updateWirelessSubscription));
-        }
-        energyListener = energyContainer.addChangedListener(this::updateWirelessSubscription);
+    final Object owner = getOwner();
+
+    if (!(owner instanceof FTBOwner ftbOwner)) {
+      return ownerUuid;
     }
 
-    @Override
-    public void onUnload() {
-        super.onUnload();
+    final var team = ftbOwner.getPlayerTeam(ownerUuid);
 
-        if (energyListener != null) {
-            energyListener.unsubscribe();
-            energyListener = null;
-        }
-
-        if (wirelessSub != null) {
-            wirelessSub.unsubscribe();
-            wirelessSub = null;
-        }
-
-        clearWirelessStats();
+    if (team == null) {
+      return ownerUuid;
     }
 
-    private void clearWirelessStats() {
-        if (!(getLevel() instanceof ServerLevel serverLevel)) {
-            return;
-        }
+    return team.getTeamId();
+  }
 
-        final WirelessEnergySavedData data = WirelessEnergySavedData.getOrCreate(serverLevel);
-        final UUID owner = getTeamUUID();
-        final BlockPos pos = getBlockPos();
-
-        data.removeEnergyInput(owner, pos);
-        data.removeEnergyOutput(owner, pos);
-        data.removeEnergyBuffered(owner, pos);
-        data.removePassiveDrain(owner, pos);
+  protected void wirelessHandler() {
+    if (!(getLevel() instanceof ServerLevel serverLevel)) {
+      return;
     }
 
-    protected void updateWirelessSubscription() {
-        if (isWorkingEnabled()) wirelessSub = subscribeServerTick(wirelessSub, this::wirelessHandler);
-        else if (wirelessSub != null) {
-            wirelessSub.unsubscribe();
-            wirelessSub = null;
-        }
+    if (!isWorkingEnabled()) {
+      return;
     }
 
-    protected UUID getTeamUUID() {
-        final UUID ownerUuid = getOwnerUUID();
+    final WirelessEnergySavedData data = WirelessEnergySavedData.getOrCreate(serverLevel);
+    final UUID owner = getTeamUUID();
 
-        if (ownerUuid == null) {
-            return Util.NIL_UUID;
-        }
+    updateNetworkStats(data, owner);
 
-        final Object owner = getOwner();
-
-        if (!(owner instanceof FTBOwner ftbOwner)) {
-            return ownerUuid;
-        }
-
-        final var team = ftbOwner.getPlayerTeam(ownerUuid);
-
-        if (team == null) {
-            return ownerUuid;
-        }
-
-        return team.getTeamId();
+    if (getOffsetTimer() % TICKS_BETWEEN_SAVE_DATA_OPERATIONS != 0) {
+      return;
     }
 
-    protected void wirelessHandler() {
-        if (!(getLevel() instanceof ServerLevel serverLevel)) {
-            return;
-        }
-
-        if (!isWorkingEnabled()) {
-            return;
-        }
-
-        final WirelessEnergySavedData data = WirelessEnergySavedData.getOrCreate(serverLevel);
-        final UUID owner = getTeamUUID();
-
-        updateNetworkStats(data, owner);
-
-        if (getOffsetTimer() % TICKS_BETWEEN_SAVE_DATA_OPERATIONS != 0) {
-            return;
-        }
-
-        if (!data.isActive(owner)) {
-            return;
-        }
-
-        transferEnergy(data, owner);
+    if (!data.isActive(owner)) {
+      return;
     }
 
-    private void updateNetworkStats(final WirelessEnergySavedData data, final UUID owner) {
-        if (getOffsetTimer() % 20 != 0) {
-            return;
-        }
+    transferEnergy(data, owner);
+  }
 
-        data.setEnergyBuffered(owner, getBlockPos(), energyContainer.getEnergyStored());
-
-        if (io == IO.OUT) {
-            data.setEnergyInput(owner, getBlockPos(), energyContainer.getInputPerSec() / 20);
-            return;
-        }
-
-        if (io == IO.IN) {
-            data.setEnergyOutput(owner, getBlockPos(), energyContainer.getOutputPerSec() / 20);
-        }
+  private void updateNetworkStats(final WirelessEnergySavedData data, final UUID owner) {
+    if (getOffsetTimer() % 20 != 0) {
+      return;
     }
 
-    private void transferEnergy(final WirelessEnergySavedData data, final UUID owner) {
-        if (io == IO.OUT) {
-            transferToNetwork(data, owner);
-        }
+    data.setEnergyBuffered(owner, getBlockPos(), energyContainer.getEnergyStored());
 
-        if (io == IO.IN) {
-            transferFromNetwork(data, owner);
-        }
+    if (io == IO.OUT) {
+      data.setEnergyInput(owner, getBlockPos(), energyContainer.getInputPerSec() / 20);
+      return;
     }
 
-    private void transferFromNetwork(final WirelessEnergySavedData data, final UUID owner) {
-        final long canInsert = energyContainer.getEnergyCapacity() - energyContainer.getEnergyStored();
-        final long extracted = data.extractEnergy(owner, canInsert);
+    if (io == IO.IN) {
+      data.setEnergyOutput(owner, getBlockPos(), energyContainer.getOutputPerSec() / 20);
+    }
+  }
 
-        energyContainer.changeEnergy(extracted);
+  private void transferEnergy(final WirelessEnergySavedData data, final UUID owner) {
+    if (io == IO.OUT) {
+      transferToNetwork(data, owner);
     }
 
-    private void transferToNetwork(final WirelessEnergySavedData data, final UUID owner) {
-        final long stored = energyContainer.getEnergyStored();
-        final long inserted = data.insertEnergy(owner, stored);
+    if (io == IO.IN) {
+      transferFromNetwork(data, owner);
+    }
+  }
 
-        energyContainer.changeEnergy(-inserted);
+  private void transferFromNetwork(final WirelessEnergySavedData data, final UUID owner) {
+    final long canInsert = energyContainer.getEnergyCapacity() - energyContainer.getEnergyStored();
+    final long extracted = data.extractEnergy(owner, canInsert);
+
+    energyContainer.changeEnergy(extracted);
+  }
+
+  private void transferToNetwork(final WirelessEnergySavedData data, final UUID owner) {
+    final long stored = energyContainer.getEnergyStored();
+    final long inserted = data.insertEnergy(owner, stored);
+
+    energyContainer.changeEnergy(-inserted);
+  }
+
+  public static Component[] getTooltipComponents(int tier, IO io, int amperage) {
+    var tooltip = new ArrayList<Component>();
+
+    if (io == IO.IN) {
+      tooltip.add(Component.translatable("gtceu.universal.tooltip.voltage_in",
+          FormattingUtil.formatNumbers(GTValues.V[tier]), GTValues.VNF[tier]));
+      tooltip.add(Component.translatable("gtceu.universal.tooltip.amperage_in", amperage));
+    } else if (io == IO.OUT) {
+      tooltip.add(Component.translatable("gtceu.universal.tooltip.voltage_out",
+          FormattingUtil.formatNumbers(GTValues.V[tier]), GTValues.VNF[tier]));
+      tooltip.add(Component.translatable("gtceu.universal.tooltip.amperage_out", amperage));
     }
 
-    public static Component[] getTooltipComponents(int tier, IO io, int amperage) {
-        var tooltip = new ArrayList<Component>();
+    tooltip.add(Component.translatable("gtceu.universal.tooltip.energy_storage_capacity",
+        FormattingUtil.formatNumbers(getEnergyCapacity(tier, amperage))));
 
-        if (io == IO.IN) {
-            tooltip.add(Component.translatable("gtceu.universal.tooltip.voltage_in",
-                    FormattingUtil.formatNumbers(GTValues.V[tier]), GTValues.VNF[tier]));
-            tooltip.add(Component.translatable("gtceu.universal.tooltip.amperage_in", amperage));
-        } else if (io == IO.OUT) {
-            tooltip.add(Component.translatable("gtceu.universal.tooltip.voltage_out",
-                    FormattingUtil.formatNumbers(GTValues.V[tier]), GTValues.VNF[tier]));
-            tooltip.add(Component.translatable("gtceu.universal.tooltip.amperage_out", amperage));
-        }
-
-        tooltip.add(Component.translatable("gtceu.universal.tooltip.energy_storage_capacity",
-                FormattingUtil.formatNumbers(getEnergyCapacity(tier, amperage))));
-
-        if (io == IO.IN) {
-            tooltip.add(Component.translatable(amperage > 1 ? "gtceu.machine.energy_hatch.input_hi_amp.tooltip" :
-                    "gtceu.machine.energy_hatch.input.tooltip"));
-        } else if (io == IO.OUT) {
-            tooltip.add(Component.translatable(amperage > 1 ? "gtceu.machine.energy_hatch.output_hi_amp.tooltip" :
-                    "gtceu.machine.energy_hatch.output.tooltip"));
-        }
-
-        return tooltip.toArray(new Component[0]);
+    if (io == IO.IN) {
+      tooltip.add(Component.translatable(amperage > 1 ? "gtceu.machine.energy_hatch.input_hi_amp.tooltip" :
+          "gtceu.machine.energy_hatch.input.tooltip"));
+    } else if (io == IO.OUT) {
+      tooltip.add(Component.translatable(amperage > 1 ? "gtceu.machine.energy_hatch.output_hi_amp.tooltip" :
+          "gtceu.machine.energy_hatch.output.tooltip"));
     }
+
+    return tooltip.toArray(new Component[0]);
+  }
 }

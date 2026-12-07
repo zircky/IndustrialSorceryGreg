@@ -5,7 +5,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 
 public class ClarifierPurificationUnitMachine extends WorkableElectricMultiblockMachine {
 
-    public ClarifierPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info);
-    }
+  public ClarifierPurificationUnitMachine(BlockEntityCreationInfo info) {
+    super(info);
+  }
 }

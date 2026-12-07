@@ -1,6 +1,6 @@
 {
   "values": [
-    "industrialsorcerygreg:universal_circuit_zpm",
-    "industrialsorcerygreg:bioware_processor"
+    "isgcore:universal_circuit_zpm",
+    "isgcore:bioware_processor"
   ]
 }

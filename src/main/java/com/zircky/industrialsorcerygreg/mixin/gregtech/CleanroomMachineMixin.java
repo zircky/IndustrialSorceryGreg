@@ -9,9 +9,9 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 @Mixin(value = CleanroomMachine.class, remap = false)
 public class CleanroomMachineMixin {
 
-    @ModifyConstant(method = "adjustCleanAmount",
-                    constant = @Constant(intValue = CleanroomMachine.CLEAN_AMOUNT_THRESHOLD))
-    private int industrialsorcerygreg$activateWithAnyCleanliness(int original) {
-        return 1;
-    }
+  @ModifyConstant(method = "adjustCleanAmount",
+      constant = @Constant(intValue = CleanroomMachine.CLEAN_AMOUNT_THRESHOLD))
+  private int industrialsorcerygreg$activateWithAnyCleanliness(int original) {
+    return 1;
+  }
 }

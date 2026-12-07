@@ -68,7 +68,7 @@ import java.util.function.Consumer;
 
 ## Имена и сохранение
 
-`builder("example/diamond")` принимает путь без namespace и расширения `.json`. Билдер сам добавляет namespace `industrialsorcerygreg` и свою папку. Например, алтарь получает ID `industrialsorcerygreg:blood_altar/example/diamond`.
+`builder("example/diamond")` принимает путь без namespace и расширения `.json`. Билдер сам добавляет namespace `isgcore` и свою папку. Например, алтарь получает ID `isgcore:blood_altar/example/diamond`.
 
 `save(provider)` передаёт готовый рецепт потребителю. Один ID должен соответствовать одному рецепту. Название примера можно повторять у разных билдеров, поскольку их префиксы различаются.
 
@@ -479,7 +479,7 @@ BloodAltarRecipeBuilder.builder("example/gt_steel")
 
 1. Проверьте уникальность ID, обязательные параметры и существование предметов, жидкостей, зелий и ухудшений.
 2. Выполните `.\\gradlew.bat compileJava` для проверки Java-кода.
-3. Если требуется сгенерировать ресурсы рецептов, выполните `.\\gradlew.bat runData`. Результат ищите в `src/generated/resources/data/industrialsorcerygreg/recipes/<префикс>/<имя>.json`; сгенерированные JSON вручную не редактируйте.
+3. Если требуется сгенерировать ресурсы рецептов, выполните `.\\gradlew.bat runData`. Результат ищите в `src/generated/resources/data/isgcore/recipes/<префикс>/<имя>.json`; сгенерированные JSON вручную не редактируйте.
 4. Проверьте рецепт в игре и просмотрщике рецептов. Успешная компиляция сама по себе не проверяет баланс, доступность инструмента или поведение машины.
 
 Для обычного времени в Minecraft 20 тиков соответствуют одной секунде при нормальной скорости сервера. Не смешивайте время обработки `ticks` с расходом LP `syphon` или стоимостью маны `mana`.

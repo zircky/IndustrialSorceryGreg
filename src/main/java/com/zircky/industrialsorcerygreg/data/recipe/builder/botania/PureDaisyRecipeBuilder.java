@@ -1,13 +1,11 @@
 package com.zircky.industrialsorcerygreg.data.recipe.builder.botania;
 
+import com.google.gson.JsonObject;
 import com.zircky.industrialsorcerygreg.ISGCore;
-
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
-
-import com.google.gson.JsonObject;
 import vazkii.botania.api.recipe.StateIngredient;
 import vazkii.botania.common.crafting.BotaniaRecipeTypes;
 import vazkii.botania.common.crafting.StateIngredientHelper;
@@ -16,49 +14,49 @@ import java.util.function.Consumer;
 
 public final class PureDaisyRecipeBuilder {
 
-    public static PureDaisyRecipeBuilder builder(String name) {
-        return new PureDaisyRecipeBuilder(ISGCore.id("pure_daisy/" + name));
-    }
+  public static PureDaisyRecipeBuilder builder(String name) {
+    return new PureDaisyRecipeBuilder(ISGCore.id("pure_daisy/" + name));
+  }
 
-    private static final int DEFAULT_TIME = 150;
+  private static final int DEFAULT_TIME = 150;
 
-    private final ResourceLocation id;
-    private StateIngredient input;
-    private Block output;
-    private int time = DEFAULT_TIME;
+  private final ResourceLocation id;
+  private StateIngredient input;
+  private Block output;
+  private int time = DEFAULT_TIME;
 
-    private PureDaisyRecipeBuilder(ResourceLocation id) {
-        this.id = id;
-    }
+  private PureDaisyRecipeBuilder(ResourceLocation id) {
+    this.id = id;
+  }
 
-    public PureDaisyRecipeBuilder input(StateIngredient input) {
-        this.input = input;
-        return this;
-    }
+  public PureDaisyRecipeBuilder input(StateIngredient input) {
+    this.input = input;
+    return this;
+  }
 
-    public PureDaisyRecipeBuilder input(Block input) {
-        return input(StateIngredientHelper.of(input));
-    }
+  public PureDaisyRecipeBuilder input(Block input) {
+    return input(StateIngredientHelper.of(input));
+  }
 
-    public PureDaisyRecipeBuilder input(TagKey<Block> inputTag) {
-        return input(StateIngredientHelper.of(inputTag));
-    }
+  public PureDaisyRecipeBuilder input(TagKey<Block> inputTag) {
+    return input(StateIngredientHelper.of(inputTag));
+  }
 
-    public PureDaisyRecipeBuilder output(Block output) {
-        this.output = output;
-        return this;
-    }
+  public PureDaisyRecipeBuilder output(Block output) {
+    this.output = output;
+    return this;
+  }
 
-    public PureDaisyRecipeBuilder time(int time) {
-        this.time = time;
-        return this;
-    }
+  public PureDaisyRecipeBuilder time(int time) {
+    this.time = time;
+    return this;
+  }
 
-    public void save(Consumer<FinishedRecipe> provider) {
-        final var json = new JsonObject();
-        json.add("input", input.serialize());
-        json.add("output", StateIngredientHelper.serializeBlockState(output.defaultBlockState()));
-        json.addProperty("time", time);
-        provider.accept(new BotaniaFinishedRecipe(id, BotaniaRecipeTypes.PURE_DAISY_SERIALIZER, json));
-    }
+  public void save(Consumer<FinishedRecipe> provider) {
+    final var json = new JsonObject();
+    json.add("input", input.serialize());
+    json.add("output", StateIngredientHelper.serializeBlockState(output.defaultBlockState()));
+    json.addProperty("time", time);
+    provider.accept(new BotaniaFinishedRecipe(id, BotaniaRecipeTypes.PURE_DAISY_SERIALIZER, json));
+  }
 }

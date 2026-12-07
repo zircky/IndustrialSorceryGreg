@@ -13,14 +13,14 @@ import java.util.List;
 @Mixin(ForgePluginFinder.class)
 public final class ForgePluginFinderMixin {
 
-    /**
-     * @author .
-     * @reason .
-     */
-    @Overwrite(remap = false)
-    public static List<IModPlugin> getModPlugins() {
-        List<IModPlugin> plugins = new ArrayList<>();
-        GTJEIPlugin.addJEIPlugin(plugins);
-        return plugins;
-    }
+  /**
+   * @author .
+   * @reason .
+   */
+  @Overwrite(remap = false)
+  public static List<IModPlugin> getModPlugins() {
+    List<IModPlugin> plugins = new ArrayList<>();
+    GTJEIPlugin.addJEIPlugin(plugins);
+    return plugins;
+  }
 }

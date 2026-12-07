@@ -21,7 +21,7 @@ public class RecipeAddition {
   }
 
   public static void createShovelRecipe(Consumer<FinishedRecipe> provider, String regName, ItemStack output,
-                                         Material... material) {
+                                        Material... material) {
     VanillaRecipeHelper.addShapedRecipe(provider, true, regName, output, "hPf", " S ", " S ",
         'P', new MaterialEntry(TagPrefix.plate, material[0]),
         'S', new MaterialEntry(TagPrefix.rod, material[1]));
@@ -35,7 +35,7 @@ public class RecipeAddition {
   }
 
   public static void createPickaxeRecipe(Consumer<FinishedRecipe> provider, String regName, ItemStack output,
-                                          Material... material) {
+                                         Material... material) {
     VanillaRecipeHelper.addShapedRecipe(provider, true, regName, output, "PII", "hSf", " S ",
         'P', new MaterialEntry(TagPrefix.plate, material[0]),
         'I',
@@ -85,7 +85,7 @@ public class RecipeAddition {
   }
 
   public static void createHoeRecipe(Consumer<FinishedRecipe> provider, String regName, ItemStack output,
-                                      Material... material) {
+                                     Material... material) {
     VanillaRecipeHelper.addShapedRecipe(provider, true, regName, output, "PIf", "hS ", " S ",
         'P', new MaterialEntry(TagPrefix.plate, material[0]),
         'I',
@@ -103,25 +103,25 @@ public class RecipeAddition {
   }
 
   public static void createHelmetRecipe(Consumer<FinishedRecipe> provider, String regName, ItemStack output,
-                                         Material material) {
+                                        Material material) {
     VanillaRecipeHelper.addShapedRecipe(provider, true, regName, output, "PPP", "PhP",
         'P', new MaterialEntry(TagPrefix.plate, material));
   }
 
   public static void createChestplateRecipe(Consumer<FinishedRecipe> provider, String regName, ItemStack output,
-                                             Material material) {
+                                            Material material) {
     VanillaRecipeHelper.addShapedRecipe(provider, true, regName, output, "PhP", "PPP", "PPP",
         'P', new MaterialEntry(TagPrefix.plate, material));
   }
 
   public static void createLeggingsRecipe(Consumer<FinishedRecipe> provider, String regName, ItemStack output,
-                                           Material material) {
+                                          Material material) {
     VanillaRecipeHelper.addShapedRecipe(provider, true, regName, output, "PPP", "PhP", "P P",
         'P', new MaterialEntry(TagPrefix.plate, material));
   }
 
   public static void createBootsRecipe(Consumer<FinishedRecipe> provider, String regName, ItemStack output,
-                                        Material material) {
+                                       Material material) {
     VanillaRecipeHelper.addShapedRecipe(provider, true, regName, output, "P P", "PhP",
         'P', new MaterialEntry(TagPrefix.plate, material));
   }

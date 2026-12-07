@@ -1,9 +1,0 @@
-{
-  "gtceu": {
-    "connection_texture": "industrialsorcerygreg:block/coil/abyssalalloy_coil_block_bloom_ctm",
-    "emissive": true
-  },
-  "shimmer": {
-    "bloom": true
-  }
-}

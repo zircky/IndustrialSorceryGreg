@@ -6,6 +6,6 @@ import org.jetbrains.annotations.NotNull;
 
 public interface IItem {
 
-    @NotNull
-    ResourceLocation isgcore$getIdLocation();
+  @NotNull
+  ResourceLocation isgcore$getIdLocation();
 }

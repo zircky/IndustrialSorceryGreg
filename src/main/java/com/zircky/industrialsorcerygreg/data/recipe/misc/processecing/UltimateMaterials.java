@@ -10,10 +10,10 @@ import static com.zircky.industrialsorcerygreg.common.data.ISGRecipeTypes.LARGE_
 
 public class UltimateMaterials {
 
-    private static void init(Consumer<FinishedRecipe> provider) {
-        LARGE_MIXER_RECIPES.recipeBuilder("ultimate_materials")
-                .inputDust(GTMaterials.Ruthenium)
-                .inputDust(GTMaterials.Rhodium)
-                .inputDust(GTMaterials.Palladium);
-    }
+  private static void init(Consumer<FinishedRecipe> provider) {
+    LARGE_MIXER_RECIPES.recipeBuilder("ultimate_materials")
+        .inputDust(GTMaterials.Ruthenium)
+        .inputDust(GTMaterials.Rhodium)
+        .inputDust(GTMaterials.Palladium);
+  }
 }

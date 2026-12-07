@@ -1,16 +1,17 @@
 [versions]
 gtceu = "8.0.0-SNAPSHOT"
-mui = "3.3.1-SNAPSHOT"
+# Build 27 requires a JEI API that GTCEu 8.0.0-SNAPSHOT's FluidHelperMixin does not support.
+mui = "3.3.1-20261122.074215-26"
 registrate = "MC1.20-1.3.11"
 configuration = "3.1.0-forge"
-mixinExtras = "0.2.0"
+mixinExtras = "0.5.0-rc.3"
 
 ae2 = "15.4.10"
 architectury = "9.2.14"
 clothconfig = "11.1.136"
 botarium = "2.3.3"
 adAstra = "1.15.20"
-guideme = "20.1.11"
+guideme = "20.1.14"
 resourcefullLib = "2.1.23"
 resourcefullConfig = "2.1.2"
 yabn = "1.0.3"
@@ -37,7 +38,7 @@ flywheel = "1.0.5"
 
 ## modrinth maven ##
 jade = "11.12.3+forge"
-
+modernfix = "DdUByV9S" # 5.24.1+mc1.20.1
 
 
 ## cursemaven ##
@@ -51,6 +52,11 @@ expatternprovider = "7804654"
 megacells = "6175008"
 curios = "5.14.1+1.20.1"
 glodium = "5226922"
+malum = "6646111"
+lodestone = "6213794"
+practicallogistics4foundations = "9234054"
+enigmaticlegacy = "5600004"
+caelus = "5281700"
 
 [libraries]
 gtceu = { module = "com.gregtechceu.gtceu:gtceu-1.20.1", version.ref = "gtceu" }
@@ -99,12 +105,19 @@ flywheel = { module = "dev.engine-room.flywheel:flywheel-forge-1.20.1", version.
 
 ## modrinth maven ##
 jade = { module = "maven.modrinth:jade", version.ref = "jade" }
+modernfix           = { module = "maven.modrinth:modernfix", version.ref = "modernfix" }
 
 ## cursemaven ##
 ftblibrary-cm = { module = "curse.maven:ftb-library-forge-404465", version.ref = "ftblibrary-cm" }
 ftbteams-cm = { module = "curse.maven:ftb-teams-forge-404468", version.ref = "ftbteams-cm" }
 ftbquests-cm = { module = "curse.maven:ftb-quests-forge-289412", version.ref = "ftbquests-cm" }
 nuclearcraft = { module = "curse.maven:nuclearcraft-neoteric-840010", version.ref = "nuclearcraft" }
+malum = { module = "curse.maven:malum-484064", version.ref = "malum" }
+lodestone = { module = "curse.maven:lodestone-616457", version.ref = "lodestone" }
+practicallogistics4foundations = { module = "curse.maven:practical-logistics-4-foundations-1716767", version.ref = "practicallogistics4foundations" }
+enigmaticlegacy = { module = "curse.maven:enigmatic-legacy-336184", version.ref = "enigmaticlegacy"}
+caelus = { module = "curse.maven:caelus-308989", version.ref = "caelus"}
+
 #deafission = { module = "curse.maven:deafission-1354541", version.ref = "deafission" }
 
 [bundles]

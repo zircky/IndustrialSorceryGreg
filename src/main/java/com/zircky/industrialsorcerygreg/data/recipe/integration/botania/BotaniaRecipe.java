@@ -20,15 +20,20 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
+import vazkii.botania.common.block.BotaniaBlock;
+import vazkii.botania.common.block.BotaniaBlocks;
 import vazkii.botania.common.item.BotaniaItems;
 import vazkii.botania.common.lib.BotaniaTags;
 
 import java.util.function.Consumer;
 
 import static com.gregtechceu.gtceu.GTCEu.isDev;
+import static com.gregtechceu.gtceu.api.GTValues.ULV;
+import static com.gregtechceu.gtceu.api.GTValues.VA;
 import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.*;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.BlackSteel;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.Diamond;
+import static com.gregtechceu.gtceu.common.data.GTRecipeTypes.CUTTER_RECIPES;
 import static com.zircky.industrialsorcerygreg.common.data.ISGMaterials.*;
 
 public class BotaniaRecipe {
@@ -78,19 +83,19 @@ public class BotaniaRecipe {
             Ingredient.of(ModItems.helheimRune)});
 
     TAgglomerationRecipe(provider, "gaiasteel_ingot", 2500000, new ItemStack(ChemicalHelper.getItem(ingot, Gaiasteel), 3),
-        new Ingredient[] { Ingredient.of(ModItems.asgardRune), Ingredient.of(ModItems.vanaheimRune),
+        new Ingredient[]{Ingredient.of(ModItems.asgardRune), Ingredient.of(ModItems.vanaheimRune),
             Ingredient.of(ModItems.alfheimRune), Ingredient.of(ChemicalHelper.getItem(ingot, Alfsteel)),
             Ingredient.of(ChemicalHelper.getItem(ingot, Runerock)), Ingredient.of(ModItems.midgardRune),
             Ingredient.of(ModItems.joetunheimRune), Ingredient.of(ModItems.muspelheimRune),
             Ingredient.of(ChemicalHelper.getItem(ingot, Alfsteel)), Ingredient.of(ChemicalHelper.getItem(ingot, Runerock)),
             Ingredient.of(ModItems.niflheimRune), Ingredient.of(ModItems.nidavellirRune),
             Ingredient.of(ModItems.helheimRune), Ingredient.of(ChemicalHelper.getItem(ingot, Alfsteel)),
-            Ingredient.of(ChemicalHelper.getItem(ingot, Runerock)) });
+            Ingredient.of(ChemicalHelper.getItem(ingot, Runerock))});
     TAgglomerationRecipe(provider, "gaia_ingot", 5000000, new ItemStack(ChemicalHelper.getItem(ingot, Gaia), 2),
-        new Ingredient[] { Ingredient.of(ChemicalHelper.getItem(ingot, Gaiasteel)), Ingredient.of(BotaniaItems.lifeEssence), Ingredient.of(ChemicalHelper.getItem(ingot, Gaiasteel)), Ingredient.of(BotaniaItems.lifeEssence) });
+        new Ingredient[]{Ingredient.of(ChemicalHelper.getItem(ingot, Gaiasteel)), Ingredient.of(BotaniaItems.lifeEssence), Ingredient.of(ChemicalHelper.getItem(ingot, Gaiasteel)), Ingredient.of(BotaniaItems.lifeEssence)});
 
     TAgglomerationRecipe(provider, "alfsteel_ingot", 1500000, new ItemStack(ChemicalHelper.getItem(ingot, Alfsteel)),
-        new Ingredient[] { Ingredient.of(BotaniaItems.elementium), Ingredient.of(BotaniaItems.pixieDust), Ingredient.of(BotaniaItems.dragonstone) });
+        new Ingredient[]{Ingredient.of(BotaniaItems.elementium), Ingredient.of(BotaniaItems.pixieDust), Ingredient.of(BotaniaItems.dragonstone)});
 
     VanillaRecipeHelper.addShapedRecipe(provider, "manasteel_shears", new ItemStack(BotaniaItems.manasteelShears), "PSP", "hRf", "TdT",
         'P', new MaterialEntry(TagPrefix.plate, Manasteel),
@@ -150,6 +155,77 @@ public class BotaniaRecipe {
         'H', new ItemStack(BotaniaItems.manasteelBoots),
         'L', new MaterialEntry(TagPrefix.rod, Livingwood),
         'R', new ItemStack(BotaniaItems.runeWinter));
+
+    VanillaRecipeHelper.addShapedRecipe(provider, "livingwood_planks_slab_saw", new ItemStack(BotaniaBlocks.livingwoodSlab, 2),
+        "sS", 'S', BotaniaBlocks.livingwood);
+
+
+    CUTTER_RECIPES.recipeBuilder("livingwood_planks_slab")
+        .inputItems(BotaniaBlocks.livingwood)
+        .outputItems(new ItemStack(BotaniaBlocks.livingwoodSlab, 2))
+        .duration(200).EUt(VA[ULV])
+        .addMaterialInfo(true)
+        .save(provider);
+
+    VanillaRecipeHelper.addShapedRecipe(provider, "dreamwood_planks_slab_saw", new ItemStack(BotaniaBlocks.dreamwoodSlab, 2),
+        "sS", 'S', BotaniaBlocks.dreamwood);
+
+    CUTTER_RECIPES.recipeBuilder("dreamwood_planks_slab")
+        .inputItems(BotaniaBlocks.dreamwood)
+        .outputItems(new ItemStack(BotaniaBlocks.dreamwoodSlab, 2))
+        .duration(200).EUt(VA[ULV])
+        .addMaterialInfo(true)
+        .save(provider);
+
+    recipeSlabs(provider, "botania/livingrock", new ItemStack(BotaniaBlocks.livingrockSlab, 2), new ItemStack(BotaniaBlocks.livingrock));
+    recipeSlabs(provider, "botania/polished_livingrock", new ItemStack(BotaniaBlocks.livingrockPolishedSlab, 2), new ItemStack(BotaniaBlocks.livingrockPolished));
+    recipeSlabs(provider, "botania/livingrock_bricks", new ItemStack(BotaniaBlocks.livingrockBrickSlab, 2), new ItemStack(BotaniaBlocks.livingrockBrick));
+    recipeSlabs(provider, "botania/mossy_livingrock_bricks", new ItemStack(BotaniaBlocks.livingrockBrickMossySlab, 2), new ItemStack(BotaniaBlocks.livingrockBrickMossy));
+    recipeSlabs(provider, "botania/stripped_livingwood", new ItemStack(BotaniaBlocks.livingwoodStrippedSlab, 2), new ItemStack(BotaniaBlocks.livingwoodStripped));
+    recipeSlabs(provider, "botania/livingwood", new ItemStack(BotaniaBlocks.livingwoodSlab, 2), new ItemStack(BotaniaBlocks.livingwood));
+    recipeSlabs(provider, "botania/stripped_dreamwood", new ItemStack(BotaniaBlocks.dreamwoodStrippedSlab, 2), new ItemStack(BotaniaBlocks.dreamwoodStripped));
+    recipeSlabs(provider, "botania/dreamwood", new ItemStack(BotaniaBlocks.dreamwoodSlab, 2), new ItemStack(BotaniaBlocks.dreamwood));
+    recipeSlabs(provider, "botania/corporea", new ItemStack(BotaniaBlocks.corporeaSlab, 2), new ItemStack(BotaniaBlocks.corporeaBlock));
+    recipeSlabs(provider, "botania/corporea_brick", new ItemStack(BotaniaBlocks.corporeaBrickSlab, 2), new ItemStack(BotaniaBlocks.corporeaBrick));
+    recipeSlabs(provider, "botania/shimmerrock", new ItemStack(BotaniaBlocks.shimmerrockSlab, 2), new ItemStack(BotaniaBlocks.shimmerrock));
+    recipeSlabs(provider, "botania/shimmerwood_planks", new ItemStack(BotaniaBlocks.shimmerwoodPlankSlab, 2), new ItemStack(BotaniaBlocks.shimmerwoodPlanks));
+    recipeSlabs(provider, "botania/dark_quartz", new ItemStack(BotaniaBlocks.darkQuartzSlab, 2), new ItemStack(BotaniaBlocks.darkQuartz));
+    recipeSlabs(provider, "botania/mana_quartz", new ItemStack(BotaniaBlocks.manaQuartzSlab, 2), new ItemStack(BotaniaBlocks.manaQuartz));
+    recipeSlabs(provider, "botania/blaze_quartz", new ItemStack(BotaniaBlocks.blazeQuartzSlab, 2), new ItemStack(BotaniaBlocks.blazeQuartz));
+    recipeSlabs(provider, "botania/lavender_quartz", new ItemStack(BotaniaBlocks.lavenderQuartzSlab, 2), new ItemStack(BotaniaBlocks.lavenderQuartz));
+    recipeSlabs(provider, "botania/red_quartz", new ItemStack(BotaniaBlocks.redQuartzSlab, 2), new ItemStack(BotaniaBlocks.redQuartz));
+    recipeSlabs(provider, "botania/elf_quartz", new ItemStack(BotaniaBlocks.elfQuartzSlab, 2), new ItemStack(BotaniaBlocks.elfQuartz));
+    recipeSlabs(provider, "botania/sunny_quartz", new ItemStack(BotaniaBlocks.sunnyQuartzSlab, 2), new ItemStack(BotaniaBlocks.sunnyQuartz));
+    recipeSlabs(provider, "botania/metamorphic_forest_stone", new ItemStack(BotaniaBlocks.biomeStoneForestSlab, 2), new ItemStack(BotaniaBlocks.biomeStoneForest));
+    recipeSlabs(provider, "botania/metamorphic_forest_bricks", new ItemStack(BotaniaBlocks.biomeBrickForestSlab, 2), new ItemStack(BotaniaBlocks.biomeBrickForest));
+    recipeSlabs(provider, "botania/metamorphic_forest_cobblestone", new ItemStack(BotaniaBlocks.biomeCobblestoneForestSlab, 2), new ItemStack(BotaniaBlocks.biomeCobblestoneForest));
+    recipeSlabs(provider, "botania/metamorphic_plains_stone", new ItemStack(BotaniaBlocks.biomeStonePlainsSlab, 2), new ItemStack(BotaniaBlocks.biomeStonePlains));
+    recipeSlabs(provider, "botania/metamorphic_plains_bricks", new ItemStack(BotaniaBlocks.biomeBrickPlainsSlab, 2), new ItemStack(BotaniaBlocks.biomeBrickPlains));
+    recipeSlabs(provider, "botania/metamorphic_plains_cobblestone", new ItemStack(BotaniaBlocks.biomeCobblestonePlainsSlab, 2), new ItemStack(BotaniaBlocks.biomeCobblestonePlains));
+    recipeSlabs(provider, "botania/metamorphic_mountain_stone", new ItemStack(BotaniaBlocks.biomeStoneMountainSlab, 2), new ItemStack(BotaniaBlocks.biomeStoneMountain));
+    recipeSlabs(provider, "botania/metamorphic_mountain_bricks", new ItemStack(BotaniaBlocks.biomeBrickMountainSlab, 2), new ItemStack(BotaniaBlocks.biomeBrickMountain));
+    recipeSlabs(provider, "botania/metamorphic_mountain_cobblestone", new ItemStack(BotaniaBlocks.biomeCobblestoneMountainSlab, 2), new ItemStack(BotaniaBlocks.biomeCobblestoneMountain));
+    recipeSlabs(provider, "botania/metamorphic_fungal_stone", new ItemStack(BotaniaBlocks.biomeStoneFungalSlab, 2), new ItemStack(BotaniaBlocks.biomeStoneFungal));
+    recipeSlabs(provider, "botania/metamorphic_fungal_bricks", new ItemStack(BotaniaBlocks.biomeBrickFungalSlab, 2), new ItemStack(BotaniaBlocks.biomeBrickFungal));
+    recipeSlabs(provider, "botania/metamorphic_fungal_cobblestone", new ItemStack(BotaniaBlocks.biomeCobblestoneFungalSlab, 2), new ItemStack(BotaniaBlocks.biomeCobblestoneFungal));
+    recipeSlabs(provider, "botania/metamorphic_swamp_stone", new ItemStack(BotaniaBlocks.biomeStoneSwampSlab, 2), new ItemStack(BotaniaBlocks.biomeStoneSwamp));
+    recipeSlabs(provider, "botania/metamorphic_swamp_bricks", new ItemStack(BotaniaBlocks.biomeBrickSwampSlab, 2), new ItemStack(BotaniaBlocks.biomeBrickSwamp));
+    recipeSlabs(provider, "botania/metamorphic_swamp_cobblestone", new ItemStack(BotaniaBlocks.biomeCobblestoneSwampSlab, 2), new ItemStack(BotaniaBlocks.biomeCobblestoneSwamp));
+    recipeSlabs(provider, "botania/metamorphic_desert_stone", new ItemStack(BotaniaBlocks.biomeStoneDesertSlab, 2), new ItemStack(BotaniaBlocks.biomeStoneDesert));
+    recipeSlabs(provider, "botania/metamorphic_desert_bricks", new ItemStack(BotaniaBlocks.biomeBrickDesertSlab, 2), new ItemStack(BotaniaBlocks.biomeBrickDesert));
+    recipeSlabs(provider, "botania/metamorphic_desert_cobblestone", new ItemStack(BotaniaBlocks.biomeCobblestoneDesertSlab, 2), new ItemStack(BotaniaBlocks.biomeCobblestoneDesert));
+    recipeSlabs(provider, "botania/metamorphic_taiga_stone", new ItemStack(BotaniaBlocks.biomeStoneTaigaSlab, 2), new ItemStack(BotaniaBlocks.biomeStoneTaiga));
+    recipeSlabs(provider, "botania/metamorphic_taiga_bricks", new ItemStack(BotaniaBlocks.biomeBrickTaigaSlab, 2), new ItemStack(BotaniaBlocks.biomeBrickTaiga));
+    recipeSlabs(provider, "botania/metamorphic_taiga_cobblestone", new ItemStack(BotaniaBlocks.biomeCobblestoneTaigaSlab, 2), new ItemStack(BotaniaBlocks.biomeCobblestoneTaiga));
+    recipeSlabs(provider, "botania/metamorphic_mesa_stone", new ItemStack(BotaniaBlocks.biomeStoneMesaSlab, 2), new ItemStack(BotaniaBlocks.biomeStoneMesa));
+    recipeSlabs(provider, "botania/metamorphic_mesa_bricks", new ItemStack(BotaniaBlocks.biomeBrickMesaSlab, 2), new ItemStack(BotaniaBlocks.biomeBrickMesa));
+    recipeSlabs(provider, "botania/metamorphic_mesa_cobblestone", new ItemStack(BotaniaBlocks.biomeCobblestoneMesaSlab, 2), new ItemStack(BotaniaBlocks.biomeCobblestoneMesa));
+    recipeSlabs(provider, "botania/white_pavement", new ItemStack(BotaniaBlocks.whitePavementSlab, 2), new ItemStack(BotaniaBlocks.whitePavement));
+    recipeSlabs(provider, "botania/black_pavement", new ItemStack(BotaniaBlocks.blackPavementSlab, 2), new ItemStack(BotaniaBlocks.blackPavement));
+    recipeSlabs(provider, "botania/blue_pavement", new ItemStack(BotaniaBlocks.bluePavementSlab, 2), new ItemStack(BotaniaBlocks.bluePavement));
+    recipeSlabs(provider, "botania/yellow_pavement", new ItemStack(BotaniaBlocks.yellowPavementSlab, 2), new ItemStack(BotaniaBlocks.yellowPavement));
+    recipeSlabs(provider, "botania/red_pavement", new ItemStack(BotaniaBlocks.redPavementSlab, 2), new ItemStack(BotaniaBlocks.redPavement));
+    recipeSlabs(provider, "botania/green_pavement", new ItemStack(BotaniaBlocks.greenPavementSlab, 2), new ItemStack(BotaniaBlocks.greenPavement));
 
     RecipeAddition.createShovelRecipe(provider, "elementium_shovel", new ItemStack(BotaniaItems.elementiumShovel), Elementium, new ItemStack(BotaniaItems.dreamwoodTwig));
     RecipeAddition.createPickaxeRecipe(provider, "elementium_pickaxe", new ItemStack(BotaniaItems.elementiumPick), Elementium, new ItemStack(BotaniaItems.dreamwoodTwig));
@@ -243,7 +319,7 @@ public class BotaniaRecipe {
         .save(provider);
 
     ISGRecipeTypes.COMPRESSOR_RECIPES.recipeBuilder(colorName + "_petal_from_petal_block").duration(10).EUt(8)
-        .inputItems(new ItemStack(BuiltInRegistries.ITEM.get(RLUtils.botania(colorName + "_petal"))),9)
+        .inputItems(new ItemStack(BuiltInRegistries.ITEM.get(RLUtils.botania(colorName + "_petal"))), 9)
         .outputItems(new ItemStack(BuiltInRegistries.ITEM.get(RLUtils.botania(colorName + "_petal_block"))))
         .save(provider);
 
@@ -253,4 +329,29 @@ public class BotaniaRecipe {
         .save(provider);
   }
 
+
+  private static void recipeSlabs(Consumer<FinishedRecipe> provider, String regName, ItemStack output, ItemStack input) {
+    VanillaRecipeHelper.addShapedRecipe(provider, regName + "_slab_saw", output,
+        "sS",
+        'S', input);
+
+    CUTTER_RECIPES.recipeBuilder(regName + "_slab")
+        .inputItems(input)
+        .outputItems(output)
+        .duration(200).EUt(VA[ULV])
+        .addMaterialInfo(true)
+        .save(provider);
+  }
+  private static void recipeSlabs(Consumer<FinishedRecipe> provider, String regName, ItemStack output, MaterialEntry input) {
+    VanillaRecipeHelper.addShapedRecipe(provider, regName + "_slab_saw", output,
+        "sS",
+        'S', input);
+
+    CUTTER_RECIPES.recipeBuilder(regName + "_slab")
+        .inputItems(input)
+        .outputItems(output)
+        .duration(200).EUt(VA[ULV])
+        .addMaterialInfo(true)
+        .save(provider);
+  }
 }

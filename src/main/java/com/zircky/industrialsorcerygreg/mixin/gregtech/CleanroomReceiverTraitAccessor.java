@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(value = CleanroomReceiverTrait.class, remap = false)
 public interface CleanroomReceiverTraitAccessor {
 
-    @Accessor("cleanroomProvider")
-    @Nullable
-    CleanroomProviderTrait industrialsorcerygreg$getCleanroomProvider();
+  @Accessor("cleanroomProvider")
+  @Nullable
+  CleanroomProviderTrait industrialsorcerygreg$getCleanroomProvider();
 }

@@ -5,7 +5,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 
 public class PHNeutralizationPurificationUnitMachine extends WorkableElectricMultiblockMachine {
 
-    public PHNeutralizationPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info);
-    }
+  public PHNeutralizationPurificationUnitMachine(BlockEntityCreationInfo info) {
+    super(info);
+  }
 }

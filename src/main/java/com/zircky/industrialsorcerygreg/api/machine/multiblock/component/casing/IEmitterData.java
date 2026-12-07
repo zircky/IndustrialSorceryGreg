@@ -4,5 +4,5 @@ import net.minecraft.util.StringRepresentable;
 
 public interface IEmitterData extends StringRepresentable {
 
-    int getTier();
+  int getTier();
 }

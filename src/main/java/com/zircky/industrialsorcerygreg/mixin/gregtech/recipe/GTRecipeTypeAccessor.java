@@ -9,6 +9,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(GTRecipeType.class)
 public interface GTRecipeTypeAccessor {
 
-    @Accessor(value = "recipeBuilder", remap = false)
-    GTRecipeBuilder getRecipeBuilder();
+  @Accessor(value = "recipeBuilder", remap = false)
+  GTRecipeBuilder getRecipeBuilder();
 }

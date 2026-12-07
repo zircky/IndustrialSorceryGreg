@@ -5,7 +5,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 
 public class OzonationPurificationUnitMachine extends WorkableElectricMultiblockMachine {
 
-    public OzonationPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info);
-    }
+  public OzonationPurificationUnitMachine(BlockEntityCreationInfo info) {
+    super(info);
+  }
 }

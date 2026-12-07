@@ -15,27 +15,27 @@ import java.util.function.BiFunction;
 
 public final class ISGRegistrate extends GTRegistrate {
 
-    ISGRegistrate(String modId) {
-        super(modId);
-    }
+  ISGRegistrate(String modId) {
+    super(modId);
+  }
 
-    public static ISGRegistrate create(final String modid) {
-        return new ISGRegistrate(modid);
-    }
+  public static ISGRegistrate create(final String modid) {
+    return new ISGRegistrate(modid);
+  }
 
-    @Override
-    public <MACHINE extends MultiblockControllerMachine> MultiblockMachineBuilder<MultiblockMachineDefinition, MACHINE, ?> multiblock(String name,
-                                                                                                                                      BiFunction<BlockBehaviour.Properties, MultiblockMachineDefinition, MetaMachineBlock> blockFactory,
-                                                                                                                                      BiFunction<MetaMachineBlock, Item.Properties, MetaMachineItem> itemFactory,
-                                                                                                                                      MachineInstanceFactory<MACHINE> blockEntityFactory) {
-        return new MultiblockMachineBuilder<>(this, name,
-                blockFactory, itemFactory, blockEntityFactory);
-    }
+  @Override
+  public <MACHINE extends MultiblockControllerMachine> MultiblockMachineBuilder<MultiblockMachineDefinition, MACHINE, ?> multiblock(String name,
+                                                                                                                                    BiFunction<BlockBehaviour.Properties, MultiblockMachineDefinition, MetaMachineBlock> blockFactory,
+                                                                                                                                    BiFunction<MetaMachineBlock, Item.Properties, MetaMachineItem> itemFactory,
+                                                                                                                                    MachineInstanceFactory<MACHINE> blockEntityFactory) {
+    return new MultiblockMachineBuilder<>(this, name,
+        blockFactory, itemFactory, blockEntityFactory);
+  }
 
-    @Override
-    public <MACHINE extends MultiblockControllerMachine> MultiblockMachineBuilder<MultiblockMachineDefinition, MACHINE, ?> multiblock(String name,
-                                                                                                                                      MachineInstanceFactory<MACHINE> blockEntityFactory) {
-        return new MultiblockMachineBuilder<>(this, name, MetaMachineBlock::new, MetaMachineItem::new,
-                blockEntityFactory);
-    }
+  @Override
+  public <MACHINE extends MultiblockControllerMachine> MultiblockMachineBuilder<MultiblockMachineDefinition, MACHINE, ?> multiblock(String name,
+                                                                                                                                    MachineInstanceFactory<MACHINE> blockEntityFactory) {
+    return new MultiblockMachineBuilder<>(this, name, MetaMachineBlock::new, MetaMachineItem::new,
+        blockEntityFactory);
+  }
 }

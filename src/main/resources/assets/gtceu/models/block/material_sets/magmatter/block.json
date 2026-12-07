@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "industrialsorcerygreg:block/fluids/fluid.magmatter"
+    "all": "isgcore:block/fluids/fluid.magmatter"
   }
 }

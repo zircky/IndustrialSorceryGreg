@@ -1,7 +1,19 @@
 mixin {
-  var refMap = add sourceSets.main, "industrialsorcerygreg.refmap.json"
+  var refMap = add sourceSets.main, "${project.mod_id}.refmap.json"
   slimJar.from refMap
-  config 'industrialsorcerygreg.mixins.json'
+  config "${project.mod_id}.mixins.json"
+}
+
+sourceSets {
+  dataGen {
+    runtimeClasspath += sourceSets.main.output
+  }
+}
+
+configurations.named(sourceSets.dataGen.runtimeClasspathConfigurationName) {
+  extendsFrom(configurations.runtimeClasspath)
+  // Data generators do not use JEI, and the GTCEu and ModularUI snapshots expect different JEI APIs.
+  exclude(group: 'mezz.jei')
 }
 
 legacyForge {
@@ -54,7 +66,7 @@ legacyForge {
 
     data {
       data()
-      sourceSet = sourceSets.main
+      sourceSet = sourceSets.dataGen
       ideName = "Data Generation"
 
       gameDirectory.set(file("runs/data"))

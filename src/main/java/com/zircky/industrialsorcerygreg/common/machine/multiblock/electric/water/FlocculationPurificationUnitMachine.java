@@ -5,7 +5,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 
 public class FlocculationPurificationUnitMachine extends WorkableElectricMultiblockMachine {
 
-    public FlocculationPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info);
-    }
+  public FlocculationPurificationUnitMachine(BlockEntityCreationInfo info) {
+    super(info);
+  }
 }
