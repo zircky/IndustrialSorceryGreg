@@ -11,7 +11,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @MethodsReturnNonnullByDefault
 public class CasingTierWorkableElectricMultiblockMachine extends WorkableElectricMultiblockMachine {
 
-    public CasingTierWorkableElectricMultiblockMachine(BlockEntityCreationInfo info) {
-        super(info);
-    }
+  public CasingTierWorkableElectricMultiblockMachine(BlockEntityCreationInfo info) {
+    super(info);
+  }
 }

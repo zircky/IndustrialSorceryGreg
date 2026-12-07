@@ -45,3 +45,14 @@ tasks.withType(JavaCompile).configureEach {
 lombok {
   version = "1.18.36"
 }
+
+// Exercise the pure tier resolver without adding a test framework dependency.
+tasks.register('verifyMultiblockTiers', JavaExec) {
+  dependsOn tasks.named('testClasses')
+  classpath = sourceSets.test.runtimeClasspath
+  mainClass = 'com.zircky.industrialsorcerygreg.api.machine.multiblock.MultiblockTierChecks'
+}
+
+tasks.named('test') {
+  dependsOn tasks.named('verifyMultiblockTiers')
+}

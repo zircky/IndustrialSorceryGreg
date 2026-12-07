@@ -1,8 +1,8 @@
 {
   "values": [
-    "industrialsorcerygreg:universal_circuit_uxv",
-    "industrialsorcerygreg:exotic_mainframe",
-    "industrialsorcerygreg:cosmic_computer",
-    "industrialsorcerygreg:supracausal_assembly"
+    "isgcore:universal_circuit_uxv",
+    "isgcore:exotic_mainframe",
+    "isgcore:cosmic_computer",
+    "isgcore:supracausal_assembly"
   ]
 }

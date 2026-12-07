@@ -32,6 +32,8 @@ dependencies {
   annotationProcessor(forge.mixinExtras.common)
   api(forge.mixinExtras.common)
 
+  modCompileOnly(forge.modernfix)
+
   modImplementation(forge.architectury)
 
   modCompileOnly(forge.bundles.jei)
@@ -72,6 +74,12 @@ dependencies {
   modImplementation("curse.maven:render-blender-1346485:7035162")
   modImplementation("curse.maven:modernfix-790626:8335833")
   modImplementation(forge.nuclearcraft)
+  modImplementation(forge.malum)
+  modImplementation(forge.lodestone)
+  modImplementation(forge.practicallogistics4foundations)
+  modImplementation(forge.caelus)
+  modImplementation(forge.enigmaticlegacy)
+
 
   modImplementation(forge.flywheel)
 

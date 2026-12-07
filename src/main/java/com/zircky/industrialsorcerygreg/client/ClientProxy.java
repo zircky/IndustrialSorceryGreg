@@ -9,15 +9,16 @@ import static com.zircky.industrialsorcerygreg.client.hud.IMoveableHUD.registerH
 
 public class ClientProxy {
 
-    private ClientProxy() {}
+  private ClientProxy() {
+  }
 
-    public static void init(IEventBus modBus) {
-        modBus.register(ClientProxy.class);
+  public static void init(IEventBus modBus) {
+    modBus.register(ClientProxy.class);
 
-        modBus.addListener(ClientProxy::registerGuiOverlays);
-    }
+    modBus.addListener(ClientProxy::registerGuiOverlays);
+  }
 
-    private static void registerGuiOverlays(RegisterGuiOverlaysEvent event) {
-        registerHUD(event, "adastra_hud", AdAstraHUD.isg$INSTANCE);
-    }
+  private static void registerGuiOverlays(RegisterGuiOverlaysEvent event) {
+    registerHUD(event, "adastra_hud", AdAstraHUD.isg$INSTANCE);
+  }
 }

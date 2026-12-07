@@ -10,12 +10,12 @@ import static com.zircky.industrialsorcerygreg.common.data.ISGRecipeTypes.CLUSTE
 
 public class ClusterRecipes {
 
-    public static void init(Consumer<FinishedRecipe> provider) {
-        CLUSTER_RECIPES.recipeBuilder("mica_insulator_foil")
-                .inputItems(ISGItems.MICA_INSULATOR_SHEET)
-                .outputItems(ISGItems.MICA_INSULATOR_FOIL, 4)
-                .EUt(30)
-                .duration(100)
-                .save(provider);
-    }
+  public static void init(Consumer<FinishedRecipe> provider) {
+    CLUSTER_RECIPES.recipeBuilder("mica_insulator_foil")
+        .inputItems(ISGItems.MICA_INSULATOR_SHEET)
+        .outputItems(ISGItems.MICA_INSULATOR_FOIL, 4)
+        .EUt(30)
+        .duration(100)
+        .save(provider);
+  }
 }

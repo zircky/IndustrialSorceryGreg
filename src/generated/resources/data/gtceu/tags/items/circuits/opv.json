@@ -1,7 +1,7 @@
 {
   "values": [
-    "industrialsorcerygreg:universal_circuit_opv",
-    "industrialsorcerygreg:cosmic_mainframe",
-    "industrialsorcerygreg:supracausal_computer"
+    "isgcore:universal_circuit_opv",
+    "isgcore:cosmic_mainframe",
+    "isgcore:supracausal_computer"
   ]
 }

@@ -5,7 +5,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 
 public class DissolvingTankMachine extends WorkableElectricMultiblockMachine {
 
-    public DissolvingTankMachine(BlockEntityCreationInfo info) {
-        super(info);
-    }
+  public DissolvingTankMachine(BlockEntityCreationInfo info) {
+    super(info);
+  }
 }

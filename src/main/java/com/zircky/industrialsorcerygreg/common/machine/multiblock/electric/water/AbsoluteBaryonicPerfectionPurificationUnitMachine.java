@@ -5,7 +5,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 
 public class AbsoluteBaryonicPerfectionPurificationUnitMachine extends WorkableElectricMultiblockMachine {
 
-    public AbsoluteBaryonicPerfectionPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info);
-    }
+  public AbsoluteBaryonicPerfectionPurificationUnitMachine(BlockEntityCreationInfo info) {
+    super(info);
+  }
 }

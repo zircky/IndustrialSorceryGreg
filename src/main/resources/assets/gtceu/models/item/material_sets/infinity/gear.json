@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "industrialsorcerygreg:item/material_sets/infinity/gear"
+    "layer0": "isgcore:item/material_sets/infinity/gear"
   }
 }

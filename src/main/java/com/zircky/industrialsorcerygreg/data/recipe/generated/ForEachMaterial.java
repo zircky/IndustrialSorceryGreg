@@ -11,27 +11,27 @@ import java.util.function.Consumer;
 
 public class ForEachMaterial {
 
-    public static void init(Consumer<FinishedRecipe> provider) {
-        for (Material material : GTRegistries.MATERIALS.values()) {
-            if (material.hasFlag(MaterialFlags.NO_UNIFICATION)) {
-                continue;
-            }
+  public static void init(Consumer<FinishedRecipe> provider) {
+    for (Material material : GTRegistries.MATERIALS.values()) {
+      if (material.hasFlag(MaterialFlags.NO_UNIFICATION)) {
+        continue;
+      }
 
-            ISGPartsRecipeHandler.init(provider, material);
-            ISGOreRecipeHandler.run(provider, material);
-            ISGRecyclingRecipeHandler.run(provider, material);
-            ISGRecipeMixerHandler.run(provider, material);
-            ISGWireCombiningHandler.run(provider, material);
-        }
+      ISGPartsRecipeHandler.init(provider, material);
+      ISGOreRecipeHandler.run(provider, material);
+      ISGRecyclingRecipeHandler.run(provider, material);
+      ISGRecipeMixerHandler.run(provider, material);
+      ISGWireCombiningHandler.run(provider, material);
     }
+  }
 
-    public static void removeMaterialInit(Consumer<ResourceLocation> consumer) {
-        for (Material material : GTRegistries.MATERIALS.values()) {
-            if (material.hasFlag(MaterialFlags.NO_UNIFICATION)) {
-                continue;
-            }
+  public static void removeMaterialInit(Consumer<ResourceLocation> consumer) {
+    for (Material material : GTRegistries.MATERIALS.values()) {
+      if (material.hasFlag(MaterialFlags.NO_UNIFICATION)) {
+        continue;
+      }
 
-            ISGPartsRecipeHandler.remove(consumer, material);
-        }
+      ISGPartsRecipeHandler.remove(consumer, material);
     }
+  }
 }

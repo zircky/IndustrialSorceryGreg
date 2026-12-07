@@ -1,16 +1,13 @@
 package com.zircky.industrialsorcerygreg.mixin.gregtech.chemical;
 
-import com.zircky.industrialsorcerygreg.api.data.chemical.material.IISGMaterial;
-import com.zircky.industrialsorcerygreg.client.renderer.item.MaterialsColorMap;
-
+import com.google.common.collect.ImmutableList;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.MaterialProperties;
 import com.gregtechceu.gtceu.api.data.chemical.material.stack.MaterialStack;
-
+import com.zircky.industrialsorcerygreg.api.data.chemical.material.IISGMaterial;
+import com.zircky.industrialsorcerygreg.client.renderer.item.MaterialsColorMap;
 import net.minecraft.world.item.Rarity;
-
-import com.google.common.collect.ImmutableList;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

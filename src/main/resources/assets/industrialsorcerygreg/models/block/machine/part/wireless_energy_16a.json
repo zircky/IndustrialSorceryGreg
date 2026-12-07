@@ -1,6 +1,0 @@
-{
-  "parent": "gtceu:block/overlay/front_emissive",
-  "textures": {
-    "overlay_emissive": "industrialsorcerygreg:block/overlay/wireless_energy_16a"
-  }
-}

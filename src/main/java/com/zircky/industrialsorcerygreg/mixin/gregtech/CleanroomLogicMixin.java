@@ -16,26 +16,26 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = CleanroomLogic.class, remap = false)
 public abstract class CleanroomLogicMixin {
 
-    @Inject(method = "serverTick", at = @At("TAIL"))
-    private void industrialsorcerygreg$decreaseCleanlinessWhenDoorOpen(CallbackInfo ci) {
-        CleanroomMachine machine = ((CleanroomLogic) (Object) this).getMachine();
-        if (!machine.isFormed() || machine.self().getOffsetTimer() % 20 != 0) {
-            return;
-        }
-
-        Level level = machine.getLevel();
-        if (level == null) {
-            return;
-        }
-
-        for (var posLong : machine.getDefaultPatternState().getCache().keySet()) {
-            BlockPos pos = BlockPos.of(posLong);
-            BlockState state = level.getBlockState(pos);
-            if (state.getBlock() instanceof DoorBlock && state.hasProperty(DoorBlock.OPEN) &&
-                    state.getValue(DoorBlock.OPEN)) {
-                machine.adjustCleanAmount(-50);
-                return;
-            }
-        }
+  @Inject(method = "serverTick", at = @At("TAIL"))
+  private void industrialsorcerygreg$decreaseCleanlinessWhenDoorOpen(CallbackInfo ci) {
+    CleanroomMachine machine = ((CleanroomLogic) (Object) this).getMachine();
+    if (!machine.isFormed() || machine.self().getOffsetTimer() % 20 != 0) {
+      return;
     }
+
+    Level level = machine.getLevel();
+    if (level == null) {
+      return;
+    }
+
+    for (var posLong : machine.getDefaultPatternState().getCache().keySet()) {
+      BlockPos pos = BlockPos.of(posLong);
+      BlockState state = level.getBlockState(pos);
+      if (state.getBlock() instanceof DoorBlock && state.hasProperty(DoorBlock.OPEN) &&
+          state.getValue(DoorBlock.OPEN)) {
+        machine.adjustCleanAmount(-50);
+        return;
+      }
+    }
+  }
 }

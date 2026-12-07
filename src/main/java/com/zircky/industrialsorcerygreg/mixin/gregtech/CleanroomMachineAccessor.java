@@ -8,6 +8,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(value = CleanroomMachine.class, remap = false)
 public interface CleanroomMachineAccessor {
 
-    @Accessor("cleanAmount")
-    int industrialsorcerygreg$getCleanAmount();
+  @Accessor("cleanAmount")
+  int industrialsorcerygreg$getCleanAmount();
 }

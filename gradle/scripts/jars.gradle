@@ -32,7 +32,7 @@ afterEvaluate {
   tasks.withType(org.gradle.jvm.tasks.Jar).configureEach {
     destinationDirectory = file('build/libs/')
     manifest.attributes([
-        'MixinConfigs': 'industrialsorcerygreg.mixins.json',
+        'MixinConfigs': "${project.mod_id}.mixins.json",
         'Specification-Title': project.name,
         'Specification-Version': mod_version,
         'Specification-Vendor': mod_authors,

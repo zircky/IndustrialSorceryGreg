@@ -11,19 +11,19 @@ import java.util.List;
 
 public class HighEnergyLaserPurificationUnitMachine extends WorkableElectricMultiblockMachine {
 
-    public static final List<TagKey<Item>> LENS = List.of(
-            CustomTags.RED_LENS,
-            CustomTags.ORANGE_LENS,
-            CustomTags.BROWN_LENS,
-            CustomTags.YELLOW_LENS,
-            CustomTags.GREEN_LENS,
-            CustomTags.CYAN_LENS,
-            CustomTags.BLUE_LENS,
-            CustomTags.PURPLE_LENS,
-            CustomTags.MAGENTA_LENS,
-            CustomTags.PINK_LENS);
+  public static final List<TagKey<Item>> LENS = List.of(
+      CustomTags.RED_LENS,
+      CustomTags.ORANGE_LENS,
+      CustomTags.BROWN_LENS,
+      CustomTags.YELLOW_LENS,
+      CustomTags.GREEN_LENS,
+      CustomTags.CYAN_LENS,
+      CustomTags.BLUE_LENS,
+      CustomTags.PURPLE_LENS,
+      CustomTags.MAGENTA_LENS,
+      CustomTags.PINK_LENS);
 
-    public HighEnergyLaserPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info);
-    }
+  public HighEnergyLaserPurificationUnitMachine(BlockEntityCreationInfo info) {
+    super(info);
+  }
 }

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "industrialsorcerygreg:item/strange_quark_releasing_catalyst"
-  }
-}

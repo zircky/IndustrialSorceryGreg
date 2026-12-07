@@ -1,9 +1,9 @@
 {
   "values": [
-    "industrialsorcerygreg:universal_circuit_uiv",
-    "industrialsorcerygreg:optical_mainframe",
-    "industrialsorcerygreg:exotic_computer",
-    "industrialsorcerygreg:cosmic_assembly",
-    "industrialsorcerygreg:supracausal_processor"
+    "isgcore:universal_circuit_uiv",
+    "isgcore:optical_mainframe",
+    "isgcore:exotic_computer",
+    "isgcore:cosmic_assembly",
+    "isgcore:supracausal_processor"
   ]
 }

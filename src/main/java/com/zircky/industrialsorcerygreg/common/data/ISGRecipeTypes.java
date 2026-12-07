@@ -1,9 +1,9 @@
 package com.zircky.industrialsorcerygreg.common.data;
 
-import com.zircky.industrialsorcerygreg.api.recipe.ISGRecipeType;
-import com.zircky.industrialsorcerygreg.common.data.recipe.RecipeTypeModify;
-import com.zircky.industrialsorcerygreg.common.recipe.gui.ISGRecipeUIModifiers;
-
+import brachy.modularui.drawable.progress.CircularProgressDrawable;
+import brachy.modularui.drawable.progress.ProgressDrawable;
+import brachy.modularui.widgets.ProgressWidget;
+import brachy.modularui.widgets.layout.Flow;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeTypeUILayout;
@@ -12,11 +12,9 @@ import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.common.recipe.gui.GTRecipeUIModifiers;
-
-import brachy.modularui.drawable.progress.CircularProgressDrawable;
-import brachy.modularui.drawable.progress.ProgressDrawable;
-import brachy.modularui.widgets.ProgressWidget;
-import brachy.modularui.widgets.layout.Flow;
+import com.zircky.industrialsorcerygreg.api.recipe.ISGRecipeType;
+import com.zircky.industrialsorcerygreg.common.data.recipe.RecipeTypeModify;
+import com.zircky.industrialsorcerygreg.common.recipe.gui.ISGRecipeUIModifiers;
 
 import static com.gregtechceu.gtceu.common.data.GTRecipeTypes.ELECTRIC;
 import static com.gregtechceu.gtceu.common.data.GTRecipeTypes.MULTIBLOCK;
@@ -346,11 +344,10 @@ public class ISGRecipeTypes {
       .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_COMPRESS))
       .setSound(GTSoundEntries.COMPRESSOR);
 
-  public static final ISGRecipeType TEST_RECIPES = (ISGRecipeType.register("test", MULTIBLOCK)
+  public static final ISGRecipeType NANO_FORGE_RECIPES = ISGRecipeType.register("nano_forge", MULTIBLOCK)
       .setMaxIOSize(6, 6, 6, 6)
       .setEUIO(IO.IN)
-      .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW)))
-      .setLayered();
+      .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW));
 
   private static ISGRecipeType gt(GTRecipeType recipeType) {
     return new ISGRecipeType(recipeType);

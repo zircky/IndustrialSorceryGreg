@@ -5,12 +5,12 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 
 public class MegaTurbineMachine extends WorkableElectricMultiblockMachine {
 
-    private final long baseEUOutput;
-    private final int tier;
+  private final long baseEUOutput;
+  private final int tier;
 
-    public MegaTurbineMachine(BlockEntityCreationInfo info, long baseEUOutput, int tier) {
-        super(info);
-        this.baseEUOutput = baseEUOutput;
-        this.tier = tier;
-    }
+  public MegaTurbineMachine(BlockEntityCreationInfo info, long baseEUOutput, int tier) {
+    super(info);
+    this.baseEUOutput = baseEUOutput;
+    this.tier = tier;
+  }
 }
