@@ -2,6 +2,7 @@ package com.zircky.industrialsorcerygreg;
 
 import appeng.core.AppEng;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.zircky.industrialsorcerygreg.integration.enigmaticlegacy.CurseEventHandler;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.ModList;
 
@@ -12,6 +13,13 @@ public class ISGIntegration {
 
   private static final ResourceLocation TEMPLATE_LOCATION_AE2 = ResourceLocation.fromNamespaceAndPath(AppEng.MOD_ID,
       "");
+
+  public static void registerCurseRing() {
+    if (isLoaded("enigmaticlegacy") && isLoaded("curios")) {
+      // ISGCore-31 can supply the server config policy at this registration point.
+      CurseEventHandler.register(() -> true);
+    }
+  }
 
   public static boolean isAdAstraLoaded() {
     return isLoaded(MODID_AD_ASTRA);
