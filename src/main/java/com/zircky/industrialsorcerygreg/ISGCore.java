@@ -82,6 +82,7 @@ public class ISGCore {
   private void commonSetup(final FMLCommonSetupEvent event) {
     blockinit();
     event.enqueueWork(AddonTierNamePatcher::apply);
+    event.enqueueWork(ISGIntegration::registerCurseRing);
   }
 
   public static void blockinit() {
