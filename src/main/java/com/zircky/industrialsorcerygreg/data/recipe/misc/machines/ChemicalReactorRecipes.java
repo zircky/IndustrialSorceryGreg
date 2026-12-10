@@ -3670,6 +3670,13 @@ public class ChemicalReactorRecipes {
         .outputFluids(CalicheNitrateSolution.getFluid(1000))
         .outputFluids(KeroseneIodineSolution.getFluid(1000))
         .save(provider);
+
+    CHEMICAL_RECIPES.recipeBuilder("graphene_oxide_hydrazine_to_graphene").duration(30).EUt(480)
+        .inputDust(GrapheneOxide, 3)
+        .notConsumable(WHITE_HALIDE_LAMP)
+        .inputFluids(Hydrazine.getFluid(1000))
+        .outputDust(Graphene)
+        .save(provider);
   }
 
   private static void recipesLargeChemical(Consumer<FinishedRecipe> provider) {
@@ -3995,404 +4002,6 @@ public class ChemicalReactorRecipes {
         .EUt(7680)
         .duration(200)
         .save(provider);
-
-    // 4C12H8I2 + 2C8H12Cl2Pt + 8C + 4AgBF4 + 4C3H9SnCl -> 10C6H4 + 4BF3 + 3C8H16 + 4HF + 2PtCl2 + 8I + 4AgCl + 4Sn
-    CHEMICAL_PLANT_RECIPES.recipeBuilder("cycloparaphenylene_boron_fluoride_oct1ene").duration(460).EUt(491520)
-        .notConsumableDust(Bipyridine)
-        .notConsumableDust(PalladiumBisDibenzylidieneacetone)
-        .inputDust(Diiodobiphenyl, 44)
-        .inputDust(Dichlorocycloctadieneplatinium, 46)
-        .inputDust(Carbon, 8)
-        .inputFluids(Silvertetrafluoroborate.getFluid(4000))
-        .inputFluids(TrimethyltinChloride.getFluid(4000))
-        .outputFluids(Cycloparaphenylene.getFluid(10000))
-        .outputFluids(BoronFluoride.getFluid(4000))
-        .outputFluids(Oct1ene.getFluid(3000))
-        .outputFluids(HydrofluoricAcid.getFluid(4000))
-        .outputDust(PlatinumRaw, 6)
-        .outputDust(Iodine, 8)
-        .outputDust(SilverChloride, 8)
-        .outputDust(Tin, 4)
-        .save(provider);
-
-    // C48N6H48 + 4C6H7NO4 + 8H -> 4C7H8 + C28N6H32O4 + 4C4H5NO2 + 4O
-    CHEMICAL_PLANT_RECIPES.recipeBuilder("dibenzyl_tetraacetylhexaazaisowurtzitane")
-        .inputDust(Hexabenzylhexaazaisowurtzitane, 102)
-        .inputDust(SuccinimidylAcetate, 72)
-        .inputFluids(Hydrogen.getFluid(8000))
-        .catalyst(PdCCatalyst)
-        .notConsumableFluid(Ethylbenzene.getFluid(1000))
-        .notConsumableFluid(HydrobromicAcid.getFluid(10000))
-        .notConsumableFluid(Dimethylformamide.getFluid(1000))
-        .outputDust(DibenzylTetraacetylhexaazaisowurtzitane)
-        .outputDust(Succinimide, 48)
-        .outputFluids(Toluene.getFluid(4000))
-        .outputFluids(Oxygen.getFluid(4000))
-        .EUt(122880)
-        .duration(120)
-        .cleanroom(CleanroomType.CLEANROOM)
-        .save(provider);
-  }
-
-  private static void recipesChemicalPlant(Consumer<FinishedRecipe> provider) {
-    // 10C10H8 + 10C8H10 -> 3C60H30 + 90H (H voided)
-    CHEMICAL_PLANT_RECIPES.recipeBuilder("naphthalene_ethylbenzene_to_unfolded_fullerene").duration(40)
-        .EUt(31457280) // UIV
-        .inputFluids(Naphthalene.getFluid(10000))
-        .inputFluids(Ethylbenzene.getFluid(10000))
-        .outputItems(ChemicalHelper.get(dust, UnfoldedFullerene, 3))
-        .save(provider);
-
-    CHEMICAL_PLANT_RECIPES
-        .recipeBuilder("benzene_oxygen_ethylene_propene_hydrochloric_acid_to_epoxy_carbon_dioxide_water")
-        .duration(60).EUt(30720) // LuV
-        .inputFluids(Benzene.getFluid(2000))
-        .inputFluids(Oxygen.getFluid(8000))
-        .inputFluids(Ethylene.getFluid(2000))
-        .inputFluids(Propene.getFluid(1000))
-        .inputFluids(HydrochloricAcid.getFluid(1000))
-        .outputFluids(Epoxy.getFluid(1000))
-        .outputFluids(CarbonDioxide.getFluid(1000))
-        .outputFluids(Water.getFluid(3000))
-        .save(provider);
-
-    // 4,4'-Oxydianiline-Pyromellitimide
-    // C6H4(CH3)2 + 2CH3Cl + 12O + 2C6H5NH2 + C2H5OH -> C22H14N2O7 + 2CH4 + 6H2O + 2HCl
-    CHEMICAL_PLANT_RECIPES
-        .recipeBuilder(
-            "ortho_xylene_chloromethane_oxygen_aniline_phenol_to_polyimide_methane_water_hydrochloric_acid")
-        .duration(80).EUt(491520) // UV
-        .notConsumable(dust, Tin)
-        .inputFluids(OrthoXylene.getFluid(1000))
-        .inputFluids(Chloromethane.getFluid(2000))
-        .inputFluids(Oxygen.getFluid(12000))
-        .inputFluids(Aniline.getFluid(2000))
-        .inputFluids(Phenol.getFluid(1000))
-        .outputFluids(Polyimide.getFluid(1008))
-        .outputFluids(Methane.getFluid(2000))
-        .outputFluids(Water.getFluid(6000))
-        .outputFluids(HydrochloricAcid.getFluid(2000))
-        .save(provider);
-
-    // Fluorinated-Ethylene Proplyene (unneeded)
-
-    // Polybenzimidazole
-    // 2NH3 + 2HNO3 + 3C6H6 + 3O + C2H4 -> C20H12N4 + 9H2O
-    CHEMICAL_PLANT_RECIPES.recipeBuilder("oxygen_ethylene_ammonia_nitric_acid_benzene_to_polybenzimidazole_water")
-        .duration(70).EUt(1966080) // UHV
-        .notConsumable(dust, Zinc)
-        .inputFluids(Oxygen.getFluid(3000))
-        .inputFluids(Ethylene.getFluid(1000))
-        .inputFluids(Ammonia.getFluid(2000))
-        .inputFluids(NitricAcid.getFluid(2000))
-        .inputFluids(Benzene.getFluid(3000))
-        .outputFluids(Polybenzimidazole.getFluid(1008))
-        .outputFluids(Water.getFluid(10000))
-        .save(provider);
-
-    // PolyEtherEtherKetone
-    // C6H6O2 + 2C6H5F + Na2CO3 -> [(OC6H4)3C]n + 2NaF + 2H2O
-    CHEMICAL_PLANT_RECIPES
-        .recipeBuilder("soda_ash_hydroquinone_fluoro_benzene_to_polyetheretherketone_water_sodium_fluoride")
-        .duration(120).EUt(31457280) // UIV
-        .inputDust(SodaAsh, 6)
-        .inputFluids(Hydroquinone.getFluid(1000))
-        .inputFluids(FluoroBenzene.getFluid(2000))
-        .outputFluids(Polyetheretherketone.getFluid(2592))
-        .outputFluids(Water.getFluid(2000))
-        .outputDust(SodiumFluoride, 4)
-        .EUt(122880)
-        .duration(250)
-        .save(provider);
-
-    // Zylon
-    // C6H6O2 + 2HNO3 + C8H10 -> C14H6N2O2 + 6H2O
-    CHEMICAL_PLANT_RECIPES.recipeBuilder("resorcinol_nitric_acid_ortho_xylene_to_zylon_water").duration(30)
-        .EUt(31457280) // UIV
-        .catalyst(AuPdCCatalyst)
-        .inputFluids(Resorcinol.getFluid(1000))
-        .inputFluids(NitricAcid.getFluid(2000))
-        .inputFluids(OrthoXylene.getFluid(1000))
-        .outputDust(Zylon)
-        .outputFluids(Water.getFluid(6000))
-        .save(provider);
-
-    // Fullerene Polymer Matrix
-    // Pd + C10H10Fe + C60 + C3H7NO2 -> PdC73H15NFe + H2O + O (voided water)
-    CHEMICAL_PLANT_RECIPES
-        .recipeBuilder("fullerene_sarcosine_palladium_ferrocene_acetic_acid_to_pd_fullerene_matrix_oxygen")
-        .duration(60).EUt(31457280 * 2) // UXV
-        .inputDust(Fullerene, 1)
-        .inputDust(Sarcosine, 13)
-        .inputDust(Palladium, 1)
-        .inputFluids(Ferrocene.getFluid(1000))
-        .inputFluids(AceticAcid.getFluid(500))
-        .notConsumableDust(SodiumEthoxide)
-        .notConsumableDust(AluminiumChloride)
-        .notConsumableFluid(Chloroform.getFluid(1500))
-        .outputDust(PdFullereneMatrix)
-        .outputFluids(Oxygen.getFluid(1000))
-        .save(provider);
-
-    // 7C8H8 + 8CH2Cl2 + 8C60 + 8C11H14O2 + 8C2H6S + 8C6H5Cl -> 8C7H8 + 8H2S + 8C80H21O2 + 24HCl
-    CHEMICAL_PLANT_RECIPES.recipeBuilder(
-            "fullerene_styrene_dichloromethane_phenylpentanoicacid_dimethylsulfide_chlorobenzene_to_toluene_hydrogen_sulfide_hydrochloric_acid_pcbs")
-        .duration(60).EUt(31457280 * 4) // UXV
-        .notConsumable(ChemicalHelper.get(dust, Dimethylaminopyridine))
-        .inputDust(Fullerene, 8)
-        .inputFluids(Styrene.getFluid(7000))
-        .inputFluids(Dichloromethane.getFluid(8000))
-        .inputFluids(Phenylpentanoicacid.getFluid(8000))
-        .inputFluids(Dimethylsulfide.getFluid(8000))
-        .inputFluids(Chlorobenzene.getFluid(8000))
-        .outputFluids(Toluene.getFluid(8000))
-        .outputFluids(HydrogenSulfide.getFluid(8000))
-        .outputFluids(HydrochloricAcid.getFluid(24000))
-        .outputFluids(PCBS.getFluid(8000))
-        .save(provider);
-
-    // C10H10Fe + C60 + C3H7NO2 + CHCl3 + 3 NaOC2H5 ->
-    // 3 NaCl + 3 C2H5OH + [C73H15NFe] + CO2
-    CHEMICAL_PLANT_RECIPES.recipeBuilder(
-            "fullerene_sarcosine_sodium_ethoxide_chloroform_ferrocene_to_salt_ferrocenylfulleropyrrolidine_carbon_dioxide_ethanol")
-        .inputDust(Fullerene)
-        .inputDust(Sarcosine, 13)
-        .inputDust(SodiumEthoxide, 27)
-        .inputFluids(Chloroform.getFluid(1000))
-        .inputFluids(Ferrocene.getFluid(1000))
-        .notConsumableFluid(TitaniumTetrachloride.getFluid(1000))
-        .notConsumableFluid(Toluene.getFluid(1000))
-        .outputDust(Salt, 6)
-        .outputFluids(Ferrocenylfulleropyrrolidine.getFluid(1000))
-        .outputFluids(CarbonDioxide.getFluid(1000))
-        .outputFluids(Ethanol.getFluid(3000))
-        .EUt(500000)
-        .duration(750)
-        .save(provider);
-
-    CHEMICAL_PLANT_RECIPES
-        .recipeBuilder(
-            "cerium_caesium_cobalt_indium_cosmic_computing_mix_to_charged_cesium_cerium_cobalt_indium")
-        .duration(520).EUt(445000)
-        .inputDust(Cerium)
-        .inputDust(Caesium)
-        .inputDust(Cobalt, 2)
-        .inputDust(Indium, 10)
-        .inputFluids(CosmicComputingMix.getFluid(1000))
-        .outputItems(ChemicalHelper.get(dust, ChargedCesiumCeriumCobaltIndium, 14))
-        .save(provider);
-
-    // 2HCl + C3H9NO + O + CaCN2 -> C2H7N3 + CH3COOH + CaCl2
-    CHEMICAL_PLANT_RECIPES.recipeBuilder(
-            "hydrochloric_acid_methylethanolamine_oxygen_calcium_cyanamide_to_methylguanidine_acetic_acid_calcium_chloride")
-        .inputFluids(HydrochloricAcid.getFluid(2000))
-        .inputFluids(Methylethanolamine.getFluid(1000))
-        .inputFluids(Oxygen.getFluid(1000))
-        .inputDust(CalciumCyanamide, 4)
-        .outputFluids(Methylguanidine.getFluid(1000))
-        .outputFluids(AceticAcid.getFluid(1000))
-        .outputDust(CalciumChloride, 3)
-        .notConsumable(dust, Palladium)
-        .notConsumable(ChemicalHelper.get(dust, MercuryAcetate))
-        .EUt(480)
-        .duration(240)
-        .save(provider);
-
-    // C8H4O3 + NaI + NaNO2 + [NaOH + H2O] + NH3 + HCl + 2Cl -> C7H5IO2 + N2 + CO2 + 3[H2O + NaCl]
-    CHEMICAL_PLANT_RECIPES.recipeBuilder(
-            "phthalic_anhydride_sodium_iodide_sodium_nitrite_sodium_hydroxide_solution_ammonia_hydrochloric_acid_chlorine_to_iodobenzoic_acid_nitrogen_carbon_dioxide_salt_water")
-        .duration(350).EUt(122880)
-        .inputDust(PhthalicAnhydride, 15)
-        .inputDust(SodiumIodide, 2)
-        .inputDust(SodiumNitrite, 4)
-        .inputFluids(SodiumHydroxideSolution.getFluid(1000))
-        .inputFluids(Ammonia.getFluid(1000))
-        .inputFluids(HydrochloricAcid.getFluid(1000))
-        .inputFluids(Chlorine.getFluid(2000))
-        .outputFluids(IodobenzoicAcid.getFluid(1000))
-        .outputFluids(Nitrogen.getFluid(1000))
-        .outputFluids(CarbonDioxide.getFluid(1000))
-        .outputFluids(SaltWater.getFluid(3000))
-        .save(provider);
-
-    // C12H12 + C9H12Si(MgBr)2 + ICl + 2 Cl + C4H4BrNO2 -> 2MgClBr + H2C18H11I + (CH3)3SiCl + HBr + C4H5NO2
-    CHEMICAL_PLANT_RECIPES.recipeBuilder(
-            "dimethylnaphthalene_acetylating_reagent_iodine_monochloride_chlorine_bromosuccinimide_to_mg_cl_bromide_succinimide_dihydroiodotetracene_trimethylchlorosilane_hydrobromic_acid")
-        .duration(290).EUt(122880)
-        .inputFluids(Dimethylnaphthalene.getFluid(1000))
-        .inputFluids(AcetylatingReagent.getFluid(1000))
-        .inputFluids(IodineMonochloride.getFluid(1000))
-        .inputFluids(Chlorine.getFluid(2000))
-        .inputDust(Bromosuccinimide, 12)
-        .notConsumable(ChemicalHelper.get(ISGTagPrefix.CATALYST, RhodiumRheniumNaquadahCatalyst))
-        .outputItems(ChemicalHelper.get(dust, MgClBromide, 6))
-        .outputItems(ChemicalHelper.get(dust, Succinimide, 12))
-        .outputFluids(Dihydroiodotetracene.getFluid(1000))
-        .outputFluids(Trimethylchlorosilane.getFluid(1000))
-        .outputFluids(HydrobromicAcid.getFluid(1000))
-        .save(provider);
-
-    // H2S + C4H6O4 + 4Br -> C4Br4S + 4H2O
-    CHEMICAL_PLANT_RECIPES.recipeBuilder("succinic_acid_hydrogen_sulfide_bromine_to_perbromothiophene_water")
-        .duration(230).EUt(4960)
-        .inputDust(SuccinicAcid, 14)
-        .inputFluids(HydrogenSulfide.getFluid(1000))
-        .inputFluids(Bromine.getFluid(4000))
-        .outputFluids(Perbromothiophene.getFluid(1000))
-        .outputFluids(Water.getFluid(4000))
-        .save(provider);
-
-    // (C8H8)n + H2SO4 + C6H6O2S (aka: EDOT) -> PEDOT + Dilute H2SO4
-    CHEMICAL_PLANT_RECIPES
-        .recipeBuilder("polystyrene_sulfuric_acid_edot_sodium_persulfate_to_diluted_sulfuric_acid_pedot")
-        .duration(320).EUt(1920)
-        .inputFluids(Polystyrene.getFluid(1000))
-        .inputFluids(SulfuricAcid.getFluid(1000))
-        .inputFluids(EDOT.getFluid(1000))
-        .inputFluids(SodiumPersulfate.getFluid(1000))
-        .notConsumable(ChemicalHelper.get(dust, IronSulfate))
-        .outputFluids(DilutedSulfuricAcid.getFluid(1000))
-        .outputDust(PEDOT, 3)
-        .save(provider);
-  }
-
-  private static void testRecipes(Consumer<FinishedRecipe> provider) {
-    // TODO migrated disabled: unresolved old test symbol `HEAVY_METAL_ABSORBING_YARN`.
-    //
-    // CHEMICAL_RECIPES.recipeBuilder("heavy_metal_absorbing_yarn_sea_water_to_uranium_saturated_yarn_salt_water").duration(100).EUt(120)
-    // .inputItems(HEAVY_METAL_ABSORBING_YARN.asStack())
-    // .inputFluids(SeaWater.getFluid(16000))
-    // .outputItems(URANIUM_SATURATED_YARN.asStack())
-    // .outputFluids(SaltWater.getFluid(16000))
-    // .save(provider);
-    //
-    // CHEMICAL_RECIPES.recipeBuilder("uranium_saturated_yarn_nitric_acid_to_heavy_metal_absorbing_yarn_pure_uranyl_nitrate_solution").duration(200).EUt(1920)
-    // .inputItems(URANIUM_SATURATED_YARN.asStack())
-    // .inputFluids(NitricAcid.getFluid(100))
-    // .chancedOutput(HEAVY_METAL_ABSORBING_YARN.asStack(), 9900)
-    // .outputFluids(PureUranylNitrateSolution.getFluid(100))
-    // .save(provider);
-    //
-    //
-
-    // TODO migrated disabled: unresolved old test symbols.
-    // // TODO migrated disabled: unresolved old test symbols.
-    // // // TODO migrated disabled: unresolved old test symbol `BORON_RETAINING_YARN`.
-    // // //
-    // // //
-    // CHEMICAL_RECIPES.recipeBuilder("boron_retaining_yarn_potassium_free_brine_to_boron_saturated_yarn_boron_free_solution").duration(150).EUt(480)
-    // // // .inputItems(BORON_RETAINING_YARN.asStack())
-    // // // .inputFluids(PotassiumFreeBrine.getFluid(1000))
-    // // // .outputItems(BORON_SATURATED_YARN.asStack())
-    // // // .outputFluids(BoronFreeSolution.getFluid(1000))
-    // // // .save(provider);
-    // // //
-    // // //
-    // //
-    // //
-    // CHEMICAL_RECIPES.recipeBuilder("lithium_sieve_sodium_lithium_solution_to_salt_water_lithium_saturated_lithium_sieve").duration(150).EUt(480)
-    // // .inputItems(LITHIUM_SIEVE.asStack())
-    // // .inputFluids(SodiumLithiumSolution.getFluid(1000))
-    // // .outputFluids(SaltWater.getFluid(1000))
-    // // .outputItems(LITHIUM_SATURATED_LITHIUM_SIEVE.asStack())
-    // // .save(provider);
-    //
-    //
-    // CHEMICAL_RECIPES.recipeBuilder("lithium_saturated_lithium_sieve_hydrochloric_acid_to_lithium_sieve_lithium_chloride_solution").duration(320).EUt(480)
-    // .inputItems(LITHIUM_SATURATED_LITHIUM_SIEVE.asStack())
-    // .inputFluids(HydrochloricAcid.getFluid(1000))
-    // .chancedOutput(LITHIUM_SIEVE.asStack(), 9000)
-    // .outputFluids(LithiumChlorideSolution.getFluid(1000))
-    // .save(provider);
-
-    // 2NaOH + H2SO4 + HBO2 -> H3BO3 + Na2SO4(H2O)
-    // TODO migrated disabled: unresolved old test symbol `BORON_RETAINING_YARN`.
-    // CHEMICAL_RECIPES.recipeBuilder("boron_saturated_yarn_sodium_hydroxide_sulfuric_acid_to_boric_acid_sodium_sulfate_solution_boron_retaining_yarn").duration(170).EUt(480)
-    // .inputItems(BORON_SATURATED_YARN.asStack())
-    // .inputDust(SodiumHydroxide, 6)
-    // .inputFluids(SulfuricAcid.getFluid(1000))
-    // .outputFluids(BoricAcid.getFluid(1000))
-    // .outputFluids(SodiumSulfateSolution.getFluid(1000))
-    // .chancedOutput(BORON_RETAINING_YARN.asStack(), 9900)
-    // .save(provider);
-    //
-    //
-    //
-    // TODO migrated disabled: unresolved old test symbol `LITHIUM_SIEVE`.
-    // CHEMICAL_RECIPES.recipeBuilder("lithium_titanate_polystyrene_nano_particles_to_lithium_sieve_styrene").duration(300).EUt(480)
-    // .inputDust(LithiumTitanate, 2)
-    // .inputDust(PolystyreneNanoParticles, 2)
-    // .outputItems(LITHIUM_SIEVE.asStack())
-    // .outputFluids(Styrene.getFluid(2000))
-    // .save(provider);
-    //
-    //
-
-    // 2C6H6 + 8O + 2C2H4 + C3H6 -> C2H4O + CO2 + 3H2O (gtce epoxy is not balanced)
-
-    // // Combined Process - Uraninite
-    // CHEMICAL_PLANT_RECIPES.recipeBuilder("uraninite_nitration_mixture_to_uranium_radioactive_uranium_sulfate_waste_solution_uranium_refinement_waste_solution_thorium_nitrate_solution").EUt(7680).duration(864)
-    // .inputDust(Uraninite, 3)
-    // .inputFluids(NitrationMixture.getFluid(4000))
-    // .outputItems(dioxide, UraniumRadioactive, 3)
-    // .outputFluids(UraniumSulfateWasteSolution.getFluid(1000))
-    // .outputFluids(UraniumRefinementWasteSolution.getFluid(1000))
-    // .outputFluids(ThoriumNitrateSolution.getFluid(1000))
-    // .save(provider);
-
-    // TODO migrated disabled: unresolved old test symbol `PEEK_POLYAMIDE_FOIL`.
-    // LARGE_CHEMICAL_RECIPES.recipeBuilder("polyetheretherketone_silicone_rubber_adipic_acid_hexamethylenediamine_triaminoethaneamine_to_peek_polyamide_foil").duration(290).EUt(30720)
-    // .inputItems(foil, Polyetheretherketone)
-    // .inputItems(foil, SiliconeRubber)
-    // .inputDust(AdipicAcid, 20)
-    // .inputFluids(Hexamethylenediamine.getFluid(1000))
-    // .inputFluids(Triaminoethaneamine.getFluid(500))
-    // .outputItems(PEEK_POLYAMIDE_FOIL.asStack(3))
-    // .save(provider);
-    //
-    //
-    // TODO migrated disabled: unresolved old test symbol `LEPTON_TRAP_CRYSTAL`.
-    //
-    // CHEMICAL_RECIPES.recipeBuilder("lepton_trap_crystal_vibranium_heavy_lepton_mix_free_electron_gas_to_charged_lepton_trap_crystal").duration(240).EUt(491520)
-    // .inputItems(LEPTON_TRAP_CRYSTAL.asStack(2))
-    // .inputDust(Vibranium)
-    // .inputFluids(HeavyLeptonMix.getFluid(1000))
-    // .inputFluids(FreeElectronGas.getFluid(1000))
-    // .outputItems(CHARGED_LEPTON_TRAP_CRYSTAL.asStack(2))
-    // .save(provider);
-    //
-    //
-    //
-    // TODO migrated disabled: unresolved old test symbol `NaquadricCompound`.
-    // LARGE_CHEMICAL_RECIPES.recipeBuilder("inert_residues_fluoroantimonic_acid_to_clean_inert_residues_naquadric_compound")
-    // .inputDust(InertResidues, 10)
-    // .inputFluids(FluoroantimonicAcid.getFluid(1000))
-    // .outputItems(ChemicalHelper.get(dust, CleanInertResidues, 10))
-    // .outputDust(NaquadricCompound)
-    // .duration(320)
-    // .EUt(200)
-    // .save(provider);
-    //
-    // CHEMICAL_RECIPES.recipeBuilder("graphene_oxide_hydrazine_to_graphene").duration(30).EUt(480)
-    // .inputDust(GrapheneOxide, 3)
-    // .notConsumable(WHITE_HALIDE_LAMP.asStack())
-    // .inputFluids(Hydrazine.getFluid(1000))
-    // .outputDust(Graphene)
-    // .save(provider);
-    //
-    //
-    //
-    // Raw Gasoline
-    // TODO migrated disabled: unresolved old test symbol `Gas`.
-    // LARGE_CHEMICAL_RECIPES.recipeBuilder("naphtha_gas_methanol_acetone_to_raw_gasoline").duration(100).EUt(480)
-    // .inputFluids(Naphtha.getFluid(16000))
-    // .inputFluids(Gas.getFluid(2000))
-    // .inputFluids(Methanol.getFluid(1000))
-    // .inputFluids(Acetone.getFluid(1000))
-    // .outputFluids(RawGasoline.getFluid(20000))
-    // .save(provider);
-    //
-    //
 
     // NH4NO3 + 2 SO2 + 3 H2O + 2 NH3 = [(NH3OH)2SO4 + (NH4)2SO4]
     LARGE_CHEMICAL_RECIPES.recipeBuilder("ammonium_nitrate_sulfur_dioxide_water_ammonia_to_hydroxylamine_disulfate")
@@ -5496,5 +5105,400 @@ public class ChemicalReactorRecipes {
         .EUt(7680)
         .duration(50)
         .save(provider);
+  }
+
+  private static void recipesChemicalPlant(Consumer<FinishedRecipe> provider) {
+    // 10C10H8 + 10C8H10 -> 3C60H30 + 90H (H voided)
+    CHEMICAL_PLANT_RECIPES.recipeBuilder("naphthalene_ethylbenzene_to_unfolded_fullerene").duration(40)
+        .EUt(31457280) // UIV
+        .inputFluids(Naphthalene.getFluid(10000))
+        .inputFluids(Ethylbenzene.getFluid(10000))
+        .outputItems(ChemicalHelper.get(dust, UnfoldedFullerene, 3))
+        .save(provider);
+
+    CHEMICAL_PLANT_RECIPES
+        .recipeBuilder("benzene_oxygen_ethylene_propene_hydrochloric_acid_to_epoxy_carbon_dioxide_water")
+        .duration(60).EUt(30720) // LuV
+        .inputFluids(Benzene.getFluid(2000))
+        .inputFluids(Oxygen.getFluid(8000))
+        .inputFluids(Ethylene.getFluid(2000))
+        .inputFluids(Propene.getFluid(1000))
+        .inputFluids(HydrochloricAcid.getFluid(1000))
+        .outputFluids(Epoxy.getFluid(1000))
+        .outputFluids(CarbonDioxide.getFluid(1000))
+        .outputFluids(Water.getFluid(3000))
+        .save(provider);
+
+    // 4,4'-Oxydianiline-Pyromellitimide
+    // C6H4(CH3)2 + 2CH3Cl + 12O + 2C6H5NH2 + C2H5OH -> C22H14N2O7 + 2CH4 + 6H2O + 2HCl
+    CHEMICAL_PLANT_RECIPES
+        .recipeBuilder(
+            "ortho_xylene_chloromethane_oxygen_aniline_phenol_to_polyimide_methane_water_hydrochloric_acid")
+        .duration(80).EUt(491520) // UV
+        .notConsumable(dust, Tin)
+        .inputFluids(OrthoXylene.getFluid(1000))
+        .inputFluids(Chloromethane.getFluid(2000))
+        .inputFluids(Oxygen.getFluid(12000))
+        .inputFluids(Aniline.getFluid(2000))
+        .inputFluids(Phenol.getFluid(1000))
+        .outputFluids(Polyimide.getFluid(1008))
+        .outputFluids(Methane.getFluid(2000))
+        .outputFluids(Water.getFluid(6000))
+        .outputFluids(HydrochloricAcid.getFluid(2000))
+        .save(provider);
+
+    // Fluorinated-Ethylene Proplyene (unneeded)
+
+    // Polybenzimidazole
+    // 2NH3 + 2HNO3 + 3C6H6 + 3O + C2H4 -> C20H12N4 + 9H2O
+    CHEMICAL_PLANT_RECIPES.recipeBuilder("oxygen_ethylene_ammonia_nitric_acid_benzene_to_polybenzimidazole_water")
+        .duration(70).EUt(1966080) // UHV
+        .notConsumable(dust, Zinc)
+        .inputFluids(Oxygen.getFluid(3000))
+        .inputFluids(Ethylene.getFluid(1000))
+        .inputFluids(Ammonia.getFluid(2000))
+        .inputFluids(NitricAcid.getFluid(2000))
+        .inputFluids(Benzene.getFluid(3000))
+        .outputFluids(Polybenzimidazole.getFluid(1008))
+        .outputFluids(Water.getFluid(10000))
+        .save(provider);
+
+    // PolyEtherEtherKetone
+    // C6H6O2 + 2C6H5F + Na2CO3 -> [(OC6H4)3C]n + 2NaF + 2H2O
+    CHEMICAL_PLANT_RECIPES
+        .recipeBuilder("soda_ash_hydroquinone_fluoro_benzene_to_polyetheretherketone_water_sodium_fluoride")
+        .duration(120).EUt(31457280) // UIV
+        .inputDust(SodaAsh, 6)
+        .inputFluids(Hydroquinone.getFluid(1000))
+        .inputFluids(FluoroBenzene.getFluid(2000))
+        .outputFluids(Polyetheretherketone.getFluid(2592))
+        .outputFluids(Water.getFluid(2000))
+        .outputDust(SodiumFluoride, 4)
+        .EUt(122880)
+        .duration(250)
+        .save(provider);
+
+    // Zylon
+    // C6H6O2 + 2HNO3 + C8H10 -> C14H6N2O2 + 6H2O
+    CHEMICAL_PLANT_RECIPES.recipeBuilder("resorcinol_nitric_acid_ortho_xylene_to_zylon_water").duration(30)
+        .EUt(31457280) // UIV
+        .catalyst(AuPdCCatalyst)
+        .inputFluids(Resorcinol.getFluid(1000))
+        .inputFluids(NitricAcid.getFluid(2000))
+        .inputFluids(OrthoXylene.getFluid(1000))
+        .outputDust(Zylon)
+        .outputFluids(Water.getFluid(6000))
+        .save(provider);
+
+    // Fullerene Polymer Matrix
+    // Pd + C10H10Fe + C60 + C3H7NO2 -> PdC73H15NFe + H2O + O (voided water)
+    CHEMICAL_PLANT_RECIPES
+        .recipeBuilder("fullerene_sarcosine_palladium_ferrocene_acetic_acid_to_pd_fullerene_matrix_oxygen")
+        .duration(60).EUt(31457280 * 2) // UXV
+        .inputDust(Fullerene, 1)
+        .inputDust(Sarcosine, 13)
+        .inputDust(Palladium, 1)
+        .inputFluids(Ferrocene.getFluid(1000))
+        .inputFluids(AceticAcid.getFluid(500))
+        .notConsumableDust(SodiumEthoxide)
+        .notConsumableDust(AluminiumChloride)
+        .notConsumableFluid(Chloroform.getFluid(1500))
+        .outputDust(PdFullereneMatrix)
+        .outputFluids(Oxygen.getFluid(1000))
+        .save(provider);
+
+    // 7C8H8 + 8CH2Cl2 + 8C60 + 8C11H14O2 + 8C2H6S + 8C6H5Cl -> 8C7H8 + 8H2S + 8C80H21O2 + 24HCl
+    CHEMICAL_PLANT_RECIPES.recipeBuilder(
+            "fullerene_styrene_dichloromethane_phenylpentanoicacid_dimethylsulfide_chlorobenzene_to_toluene_hydrogen_sulfide_hydrochloric_acid_pcbs")
+        .duration(60).EUt(31457280 * 4) // UXV
+        .notConsumable(ChemicalHelper.get(dust, Dimethylaminopyridine))
+        .inputDust(Fullerene, 8)
+        .inputFluids(Styrene.getFluid(7000))
+        .inputFluids(Dichloromethane.getFluid(8000))
+        .inputFluids(Phenylpentanoicacid.getFluid(8000))
+        .inputFluids(Dimethylsulfide.getFluid(8000))
+        .inputFluids(Chlorobenzene.getFluid(8000))
+        .outputFluids(Toluene.getFluid(8000))
+        .outputFluids(HydrogenSulfide.getFluid(8000))
+        .outputFluids(HydrochloricAcid.getFluid(24000))
+        .outputFluids(PCBS.getFluid(8000))
+        .save(provider);
+
+    // C10H10Fe + C60 + C3H7NO2 + CHCl3 + 3 NaOC2H5 ->
+    // 3 NaCl + 3 C2H5OH + [C73H15NFe] + CO2
+    CHEMICAL_PLANT_RECIPES.recipeBuilder(
+            "fullerene_sarcosine_sodium_ethoxide_chloroform_ferrocene_to_salt_ferrocenylfulleropyrrolidine_carbon_dioxide_ethanol")
+        .inputDust(Fullerene)
+        .inputDust(Sarcosine, 13)
+        .inputDust(SodiumEthoxide, 27)
+        .inputFluids(Chloroform.getFluid(1000))
+        .inputFluids(Ferrocene.getFluid(1000))
+        .notConsumableFluid(TitaniumTetrachloride.getFluid(1000))
+        .notConsumableFluid(Toluene.getFluid(1000))
+        .outputDust(Salt, 6)
+        .outputFluids(Ferrocenylfulleropyrrolidine.getFluid(1000))
+        .outputFluids(CarbonDioxide.getFluid(1000))
+        .outputFluids(Ethanol.getFluid(3000))
+        .EUt(500000)
+        .duration(750)
+        .save(provider);
+
+    CHEMICAL_PLANT_RECIPES
+        .recipeBuilder(
+            "cerium_caesium_cobalt_indium_cosmic_computing_mix_to_charged_cesium_cerium_cobalt_indium")
+        .duration(520).EUt(445000)
+        .inputDust(Cerium)
+        .inputDust(Caesium)
+        .inputDust(Cobalt, 2)
+        .inputDust(Indium, 10)
+        .inputFluids(CosmicComputingMix.getFluid(1000))
+        .outputItems(ChemicalHelper.get(dust, ChargedCesiumCeriumCobaltIndium, 14))
+        .save(provider);
+
+    // 2HCl + C3H9NO + O + CaCN2 -> C2H7N3 + CH3COOH + CaCl2
+    CHEMICAL_PLANT_RECIPES.recipeBuilder(
+            "hydrochloric_acid_methylethanolamine_oxygen_calcium_cyanamide_to_methylguanidine_acetic_acid_calcium_chloride")
+        .inputFluids(HydrochloricAcid.getFluid(2000))
+        .inputFluids(Methylethanolamine.getFluid(1000))
+        .inputFluids(Oxygen.getFluid(1000))
+        .inputDust(CalciumCyanamide, 4)
+        .outputFluids(Methylguanidine.getFluid(1000))
+        .outputFluids(AceticAcid.getFluid(1000))
+        .outputDust(CalciumChloride, 3)
+        .notConsumable(dust, Palladium)
+        .notConsumable(ChemicalHelper.get(dust, MercuryAcetate))
+        .EUt(480)
+        .duration(240)
+        .save(provider);
+
+    // C8H4O3 + NaI + NaNO2 + [NaOH + H2O] + NH3 + HCl + 2Cl -> C7H5IO2 + N2 + CO2 + 3[H2O + NaCl]
+    CHEMICAL_PLANT_RECIPES.recipeBuilder(
+            "phthalic_anhydride_sodium_iodide_sodium_nitrite_sodium_hydroxide_solution_ammonia_hydrochloric_acid_chlorine_to_iodobenzoic_acid_nitrogen_carbon_dioxide_salt_water")
+        .duration(350).EUt(122880)
+        .inputDust(PhthalicAnhydride, 15)
+        .inputDust(SodiumIodide, 2)
+        .inputDust(SodiumNitrite, 4)
+        .inputFluids(SodiumHydroxideSolution.getFluid(1000))
+        .inputFluids(Ammonia.getFluid(1000))
+        .inputFluids(HydrochloricAcid.getFluid(1000))
+        .inputFluids(Chlorine.getFluid(2000))
+        .outputFluids(IodobenzoicAcid.getFluid(1000))
+        .outputFluids(Nitrogen.getFluid(1000))
+        .outputFluids(CarbonDioxide.getFluid(1000))
+        .outputFluids(SaltWater.getFluid(3000))
+        .save(provider);
+
+    // C12H12 + C9H12Si(MgBr)2 + ICl + 2 Cl + C4H4BrNO2 -> 2MgClBr + H2C18H11I + (CH3)3SiCl + HBr + C4H5NO2
+    CHEMICAL_PLANT_RECIPES.recipeBuilder(
+            "dimethylnaphthalene_acetylating_reagent_iodine_monochloride_chlorine_bromosuccinimide_to_mg_cl_bromide_succinimide_dihydroiodotetracene_trimethylchlorosilane_hydrobromic_acid")
+        .duration(290).EUt(122880)
+        .inputFluids(Dimethylnaphthalene.getFluid(1000))
+        .inputFluids(AcetylatingReagent.getFluid(1000))
+        .inputFluids(IodineMonochloride.getFluid(1000))
+        .inputFluids(Chlorine.getFluid(2000))
+        .inputDust(Bromosuccinimide, 12)
+        .notConsumable(ChemicalHelper.get(ISGTagPrefix.CATALYST, RhodiumRheniumNaquadahCatalyst))
+        .outputItems(ChemicalHelper.get(dust, MgClBromide, 6))
+        .outputItems(ChemicalHelper.get(dust, Succinimide, 12))
+        .outputFluids(Dihydroiodotetracene.getFluid(1000))
+        .outputFluids(Trimethylchlorosilane.getFluid(1000))
+        .outputFluids(HydrobromicAcid.getFluid(1000))
+        .save(provider);
+
+    // H2S + C4H6O4 + 4Br -> C4Br4S + 4H2O
+    CHEMICAL_PLANT_RECIPES.recipeBuilder("succinic_acid_hydrogen_sulfide_bromine_to_perbromothiophene_water")
+        .duration(230).EUt(4960)
+        .inputDust(SuccinicAcid, 14)
+        .inputFluids(HydrogenSulfide.getFluid(1000))
+        .inputFluids(Bromine.getFluid(4000))
+        .outputFluids(Perbromothiophene.getFluid(1000))
+        .outputFluids(Water.getFluid(4000))
+        .save(provider);
+
+    // (C8H8)n + H2SO4 + C6H6O2S (aka: EDOT) -> PEDOT + Dilute H2SO4
+    CHEMICAL_PLANT_RECIPES
+        .recipeBuilder("polystyrene_sulfuric_acid_edot_sodium_persulfate_to_diluted_sulfuric_acid_pedot")
+        .duration(320).EUt(1920)
+        .inputFluids(Polystyrene.getFluid(1000))
+        .inputFluids(SulfuricAcid.getFluid(1000))
+        .inputFluids(EDOT.getFluid(1000))
+        .inputFluids(SodiumPersulfate.getFluid(1000))
+        .notConsumable(ChemicalHelper.get(dust, IronSulfate))
+        .outputFluids(DilutedSulfuricAcid.getFluid(1000))
+        .outputDust(PEDOT, 3)
+        .save(provider);
+
+    // 4C12H8I2 + 2C8H12Cl2Pt + 8C + 4AgBF4 + 4C3H9SnCl -> 10C6H4 + 4BF3 + 3C8H16 + 4HF + 2PtCl2 + 8I + 4AgCl + 4Sn
+    CHEMICAL_PLANT_RECIPES.recipeBuilder("cycloparaphenylene_boron_fluoride_oct1ene").duration(460).EUt(491520)
+        .notConsumableDust(Bipyridine)
+        .notConsumableDust(PalladiumBisDibenzylidieneacetone)
+        .inputDust(Diiodobiphenyl, 44)
+        .inputDust(Dichlorocycloctadieneplatinium, 46)
+        .inputDust(Carbon, 8)
+        .inputFluids(Silvertetrafluoroborate.getFluid(4000))
+        .inputFluids(TrimethyltinChloride.getFluid(4000))
+        .outputFluids(Cycloparaphenylene.getFluid(10000))
+        .outputFluids(BoronFluoride.getFluid(4000))
+        .outputFluids(Oct1ene.getFluid(3000))
+        .outputFluids(HydrofluoricAcid.getFluid(4000))
+        .outputDust(PlatinumRaw, 6)
+        .outputDust(Iodine, 8)
+        .outputDust(SilverChloride, 8)
+        .outputDust(Tin, 4)
+        .save(provider);
+
+    // C48N6H48 + 4C6H7NO4 + 8H -> 4C7H8 + C28N6H32O4 + 4C4H5NO2 + 4O
+    CHEMICAL_PLANT_RECIPES.recipeBuilder("dibenzyl_tetraacetylhexaazaisowurtzitane")
+        .inputDust(Hexabenzylhexaazaisowurtzitane, 102)
+        .inputDust(SuccinimidylAcetate, 72)
+        .inputFluids(Hydrogen.getFluid(8000))
+        .catalyst(PdCCatalyst)
+        .notConsumableFluid(Ethylbenzene.getFluid(1000))
+        .notConsumableFluid(HydrobromicAcid.getFluid(10000))
+        .notConsumableFluid(Dimethylformamide.getFluid(1000))
+        .outputDust(DibenzylTetraacetylhexaazaisowurtzitane)
+        .outputDust(Succinimide, 48)
+        .outputFluids(Toluene.getFluid(4000))
+        .outputFluids(Oxygen.getFluid(4000))
+        .EUt(122880)
+        .duration(120)
+        .cleanroom(CleanroomType.CLEANROOM)
+        .save(provider);
+  }
+
+  private static void testRecipes(Consumer<FinishedRecipe> provider) {
+    // TODO migrated disabled: unresolved old test symbol `HEAVY_METAL_ABSORBING_YARN`.
+    //
+    // CHEMICAL_RECIPES.recipeBuilder("heavy_metal_absorbing_yarn_sea_water_to_uranium_saturated_yarn_salt_water").duration(100).EUt(120)
+    // .inputItems(HEAVY_METAL_ABSORBING_YARN.asStack())
+    // .inputFluids(SeaWater.getFluid(16000))
+    // .outputItems(URANIUM_SATURATED_YARN.asStack())
+    // .outputFluids(SaltWater.getFluid(16000))
+    // .save(provider);
+    //
+    // CHEMICAL_RECIPES.recipeBuilder("uranium_saturated_yarn_nitric_acid_to_heavy_metal_absorbing_yarn_pure_uranyl_nitrate_solution").duration(200).EUt(1920)
+    // .inputItems(URANIUM_SATURATED_YARN.asStack())
+    // .inputFluids(NitricAcid.getFluid(100))
+    // .chancedOutput(HEAVY_METAL_ABSORBING_YARN.asStack(), 9900)
+    // .outputFluids(PureUranylNitrateSolution.getFluid(100))
+    // .save(provider);
+    //
+    //
+
+    // TODO migrated disabled: unresolved old test symbols.
+    // // TODO migrated disabled: unresolved old test symbols.
+    // // // TODO migrated disabled: unresolved old test symbol `BORON_RETAINING_YARN`.
+    // // //
+    // // //
+    // CHEMICAL_RECIPES.recipeBuilder("boron_retaining_yarn_potassium_free_brine_to_boron_saturated_yarn_boron_free_solution").duration(150).EUt(480)
+    // // // .inputItems(BORON_RETAINING_YARN.asStack())
+    // // // .inputFluids(PotassiumFreeBrine.getFluid(1000))
+    // // // .outputItems(BORON_SATURATED_YARN.asStack())
+    // // // .outputFluids(BoronFreeSolution.getFluid(1000))
+    // // // .save(provider);
+    // // //
+    // // //
+    // //
+    // //
+    // CHEMICAL_RECIPES.recipeBuilder("lithium_sieve_sodium_lithium_solution_to_salt_water_lithium_saturated_lithium_sieve").duration(150).EUt(480)
+    // // .inputItems(LITHIUM_SIEVE.asStack())
+    // // .inputFluids(SodiumLithiumSolution.getFluid(1000))
+    // // .outputFluids(SaltWater.getFluid(1000))
+    // // .outputItems(LITHIUM_SATURATED_LITHIUM_SIEVE.asStack())
+    // // .save(provider);
+    //
+    //
+    // CHEMICAL_RECIPES.recipeBuilder("lithium_saturated_lithium_sieve_hydrochloric_acid_to_lithium_sieve_lithium_chloride_solution").duration(320).EUt(480)
+    // .inputItems(LITHIUM_SATURATED_LITHIUM_SIEVE.asStack())
+    // .inputFluids(HydrochloricAcid.getFluid(1000))
+    // .chancedOutput(LITHIUM_SIEVE.asStack(), 9000)
+    // .outputFluids(LithiumChlorideSolution.getFluid(1000))
+    // .save(provider);
+
+    // 2NaOH + H2SO4 + HBO2 -> H3BO3 + Na2SO4(H2O)
+    // TODO migrated disabled: unresolved old test symbol `BORON_RETAINING_YARN`.
+    // CHEMICAL_RECIPES.recipeBuilder("boron_saturated_yarn_sodium_hydroxide_sulfuric_acid_to_boric_acid_sodium_sulfate_solution_boron_retaining_yarn").duration(170).EUt(480)
+    // .inputItems(BORON_SATURATED_YARN.asStack())
+    // .inputDust(SodiumHydroxide, 6)
+    // .inputFluids(SulfuricAcid.getFluid(1000))
+    // .outputFluids(BoricAcid.getFluid(1000))
+    // .outputFluids(SodiumSulfateSolution.getFluid(1000))
+    // .chancedOutput(BORON_RETAINING_YARN.asStack(), 9900)
+    // .save(provider);
+    //
+    //
+    //
+    // TODO migrated disabled: unresolved old test symbol `LITHIUM_SIEVE`.
+    // CHEMICAL_RECIPES.recipeBuilder("lithium_titanate_polystyrene_nano_particles_to_lithium_sieve_styrene").duration(300).EUt(480)
+    // .inputDust(LithiumTitanate, 2)
+    // .inputDust(PolystyreneNanoParticles, 2)
+    // .outputItems(LITHIUM_SIEVE.asStack())
+    // .outputFluids(Styrene.getFluid(2000))
+    // .save(provider);
+    //
+    //
+
+    // 2C6H6 + 8O + 2C2H4 + C3H6 -> C2H4O + CO2 + 3H2O (gtce epoxy is not balanced)
+
+    // // Combined Process - Uraninite
+    // CHEMICAL_PLANT_RECIPES.recipeBuilder("uraninite_nitration_mixture_to_uranium_radioactive_uranium_sulfate_waste_solution_uranium_refinement_waste_solution_thorium_nitrate_solution").EUt(7680).duration(864)
+    // .inputDust(Uraninite, 3)
+    // .inputFluids(NitrationMixture.getFluid(4000))
+    // .outputItems(dioxide, UraniumRadioactive, 3)
+    // .outputFluids(UraniumSulfateWasteSolution.getFluid(1000))
+    // .outputFluids(UraniumRefinementWasteSolution.getFluid(1000))
+    // .outputFluids(ThoriumNitrateSolution.getFluid(1000))
+    // .save(provider);
+
+    // TODO migrated disabled: unresolved old test symbol `PEEK_POLYAMIDE_FOIL`.
+    // LARGE_CHEMICAL_RECIPES.recipeBuilder("polyetheretherketone_silicone_rubber_adipic_acid_hexamethylenediamine_triaminoethaneamine_to_peek_polyamide_foil").duration(290).EUt(30720)
+    // .inputItems(foil, Polyetheretherketone)
+    // .inputItems(foil, SiliconeRubber)
+    // .inputDust(AdipicAcid, 20)
+    // .inputFluids(Hexamethylenediamine.getFluid(1000))
+    // .inputFluids(Triaminoethaneamine.getFluid(500))
+    // .outputItems(PEEK_POLYAMIDE_FOIL.asStack(3))
+    // .save(provider);
+    //
+    //
+    // TODO migrated disabled: unresolved old test symbol `LEPTON_TRAP_CRYSTAL`.
+    //
+    // CHEMICAL_RECIPES.recipeBuilder("lepton_trap_crystal_vibranium_heavy_lepton_mix_free_electron_gas_to_charged_lepton_trap_crystal").duration(240).EUt(491520)
+    // .inputItems(LEPTON_TRAP_CRYSTAL.asStack(2))
+    // .inputDust(Vibranium)
+    // .inputFluids(HeavyLeptonMix.getFluid(1000))
+    // .inputFluids(FreeElectronGas.getFluid(1000))
+    // .outputItems(CHARGED_LEPTON_TRAP_CRYSTAL.asStack(2))
+    // .save(provider);
+    //
+    //
+    //
+    // TODO migrated disabled: unresolved old test symbol `NaquadricCompound`.
+    // LARGE_CHEMICAL_RECIPES.recipeBuilder("inert_residues_fluoroantimonic_acid_to_clean_inert_residues_naquadric_compound")
+    // .inputDust(InertResidues, 10)
+    // .inputFluids(FluoroantimonicAcid.getFluid(1000))
+    // .outputItems(ChemicalHelper.get(dust, CleanInertResidues, 10))
+    // .outputDust(NaquadricCompound)
+    // .duration(320)
+    // .EUt(200)
+    // .save(provider);
+    //
+
+    //
+    //
+    //
+    // Raw Gasoline
+    // TODO migrated disabled: unresolved old test symbol `Gas`.
+    // LARGE_CHEMICAL_RECIPES.recipeBuilder("naphtha_gas_methanol_acetone_to_raw_gasoline").duration(100).EUt(480)
+    // .inputFluids(Naphtha.getFluid(16000))
+    // .inputFluids(Gas.getFluid(2000))
+    // .inputFluids(Methanol.getFluid(1000))
+    // .inputFluids(Acetone.getFluid(1000))
+    // .outputFluids(RawGasoline.getFluid(20000))
+    // .save(provider);
+    //
+    //
+
+
   }
 }
